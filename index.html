@@ -1452,8 +1452,8 @@
         }
 
         .milestone-year {
-            font-size: 0.74rem;
-            color: #83879f;
+            font-size: 0.78rem;
+            color: #b8c0d8;
             font-weight: 700;
         }
 
@@ -1466,9 +1466,9 @@
         }
 
         .milestone-desc {
-            font-size: 0.9rem;
-            color: #a2a5be;
-            line-height: 1.58;
+            font-size: 0.92rem;
+            color: #c4cae0;
+            line-height: 1.6;
             margin: 0 0 16px;
         }
 
@@ -1479,13 +1479,29 @@
         }
 
         .milestone-tags span {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             padding: 4px 10px;
             border-radius: 8px;
-            font-size: 0.76rem;
-            color: #9295ad;
+            font-size: 0.77rem;
+            color: #d6dcef;
             font-weight: 600;
+        }
+
+        /* Hero Text Legibility Scrim over Bright Artwork */
+        .showcase-slide .slide-content-left {
+            position: relative;
+            z-index: 3;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+        }
+
+        @media (max-width: 768px) {
+            .showcase-slide .slide-content-left {
+                background: linear-gradient(180deg, rgba(10, 12, 18, 0.78) 0%, rgba(10, 12, 18, 0.88) 100%);
+                padding: 16px 14px;
+                border-radius: 14px;
+                backdrop-filter: blur(4px);
+            }
         }
 
         /* Mobile Timeline Styling */
@@ -2935,7 +2951,7 @@
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
                 <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" />
             </svg>
-            <span>Socials</span>
+            <span>Links</span>
         </a>
     </nav>
 

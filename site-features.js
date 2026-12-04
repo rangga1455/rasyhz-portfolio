@@ -512,8 +512,10 @@
         player.id = 'floating-music-player';
         player.title = 'Putar Musik LXVOID';
 
-        // Check if user previously minimized the player
-        const isMinimized = localStorage.getItem('lxvoid_lofi_minimized') === '1';
+        // Default minimized agar tidak menutupi konten/tombol saat pertama kali membuka web
+        // Baru membesar jika user sebelumnya secara eksplisit membukanya ('0')
+        const minPref = localStorage.getItem('lxvoid_lofi_minimized');
+        const isMinimized = minPref !== '0';
         if (isMinimized) {
             player.classList.add('is-mini');
         }
