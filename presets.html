@@ -4,28 +4,622 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Presets & Project Files - LXVOID COMMUNITY</title>
-    <meta name="description" content="Download preset gratis Alight Motion XML, CapCut Velocity Template, dan After Effects Project File dari LXVOID COMMUNITY.">
+    <title>LXVOID Store - Katalog Produk & Layanan</title>
+    <meta name="description" content="LXVOID Store — Katalog produk digital, akun game, jasa, dan item eksklusif dengan pemesanan cepat via WhatsApp.">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Presets & Project Files - LXVOID COMMUNITY">
-    <meta property="og:description" content="Preset XML Alight Motion, CapCut Velocity, dan project AE segera hadir dari LXVOID COMMUNITY.">
+    <meta property="og:title" content="LXVOID Store - Katalog Produk & Layanan">
+    <meta property="og:description" content="Belanja produk digital, akun game, dan layanan resmi LXVOID COMMUNITY dengan harga transparan.">
     <meta property="og:image" content="assets/logo.png">
     <!-- Android / Mobile PWA Meta Tags -->
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#121218">
     <meta name="color-scheme" content="dark">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261204a">
     <script defer src="/_vercel/insights/script.js"></script>
+    <style>
+        .store-wrap {
+            max-width: 1180px;
+            margin: 24px auto 120px;
+            padding: 0 20px;
+        }
+
+        .store-hero {
+            background: linear-gradient(135deg, rgba(0, 173, 181, 0.14), rgba(18, 18, 24, 0.95) 60%, rgba(255, 215, 0, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 28px 26px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .store-hero-left {
+            max-width: 680px;
+        }
+
+        .store-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #00e5ff;
+            background: rgba(0, 173, 181, 0.15);
+            border: 1px solid rgba(0, 173, 181, 0.35);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .store-hero h1 {
+            margin: 0 0 8px;
+            font-size: clamp(1.5rem, 3vw, 2.1rem);
+            color: #ffffff;
+        }
+
+        .store-hero p {
+            margin: 0;
+            color: #a6a7bb;
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .store-hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .store-seller-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            color: #ffd700;
+        }
+
+        .store-btn-primary {
+            background: linear-gradient(135deg, #00adb5, #00e5ff);
+            color: #0d1117;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 18px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .store-btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+        }
+
+        .store-btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .store-btn-outline {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .store-btn-outline:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(0, 173, 181, 0.5);
+        }
+
+        .store-btn-danger {
+            background: rgba(217, 83, 79, 0.16);
+            color: #ff6b6b;
+            border: 1px solid rgba(217, 83, 79, 0.4);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .store-btn-danger:hover {
+            background: #d9534f;
+            color: #ffffff;
+        }
+
+        /* Seller Management Panel */
+        .seller-panel {
+            background: #15151e;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 26px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .seller-panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .seller-panel-head h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: #ffffff;
+        }
+
+        .seller-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .seller-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .seller-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .seller-field label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #d0d0e0;
+        }
+
+        .seller-field input,
+        .seller-field select,
+        .seller-field textarea {
+            width: 100%;
+            background: #0e0f15;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 9px;
+            padding: 10px 12px;
+            color: #ffffff;
+            font-size: 0.88rem;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .seller-field input:focus,
+        .seller-field select:focus,
+        .seller-field textarea:focus {
+            outline: none;
+            border-color: #00adb5;
+            box-shadow: 0 0 0 2px rgba(0, 173, 181, 0.22);
+        }
+
+        .seller-img-preview-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .seller-img-preview {
+            width: 110px;
+            height: 76px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #0e0f15;
+        }
+
+        .seller-form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        /* Owner Seller Access Manager */
+        .owner-seller-box {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(255, 215, 0, 0.25);
+        }
+
+        .owner-seller-box h3 {
+            margin: 0 0 6px;
+            font-size: 0.95rem;
+            color: #ffd700;
+        }
+
+        .owner-seller-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .owner-seller-row input {
+            flex: 1;
+            min-width: 200px;
+            background: #0e0f15;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            padding: 9px 12px;
+            color: #fff;
+            font-size: 0.84rem;
+        }
+
+        .seller-uid-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .seller-uid-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 173, 181, 0.12);
+            border: 1px solid rgba(0, 173, 181, 0.35);
+            color: #d8f8fa;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+        }
+
+        .seller-uid-chip button {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            font-weight: 800;
+            cursor: pointer;
+            padding: 0 2px;
+        }
+
+        /* Filter & Search Bar */
+        .store-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .store-filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .store-chip-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: #c2c3d6;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .store-chip-btn.active,
+        .store-chip-btn:hover {
+            background: rgba(0, 173, 181, 0.2);
+            border-color: #00adb5;
+            color: #ffffff;
+        }
+
+        .store-search-input {
+            min-width: 240px;
+            flex: 0 1 320px;
+            background: #14151d;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 9px 16px;
+            color: #ffffff;
+            font-size: 0.86rem;
+        }
+
+        .store-search-input:focus {
+            outline: none;
+            border-color: #00adb5;
+        }
+
+        /* Product Grid */
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #15161f;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 173, 181, 0.45);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .product-thumb-wrap {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            background: #0d0e14;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.28s ease;
+        }
+
+        .product-card:hover .product-thumb-wrap img {
+            transform: scale(1.04);
+        }
+
+        .product-cat-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(15, 16, 22, 0.86);
+            color: #00e5ff;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            backdrop-filter: blur(6px);
+        }
+
+        .product-status-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            backdrop-filter: blur(6px);
+        }
+
+        .product-status-badge.available {
+            background: rgba(16, 185, 129, 0.22);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+
+        .product-status-badge.limited {
+            background: rgba(245, 158, 11, 0.22);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+        }
+
+        .product-status-badge.soldout {
+            background: rgba(239, 68, 68, 0.24);
+            color: #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.45);
+        }
+
+        .product-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 10px;
+        }
+
+        .product-title {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        .product-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .product-price {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #00e5ff;
+        }
+
+        .product-old-price {
+            font-size: 0.82rem;
+            color: #84869c;
+            text-decoration: line-through;
+        }
+
+        .product-desc {
+            margin: 0;
+            color: #a6a7bb;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            white-space: pre-line;
+            flex: 1;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.74rem;
+            color: #7c7e96;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+
+        .product-order-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.88rem;
+            text-decoration: none;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .product-order-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+        }
+
+        .product-order-btn.disabled {
+            background: rgba(255, 255, 255, 0.08);
+            color: #7c7e96;
+            pointer-events: none;
+        }
+
+        .product-manage-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .product-manage-row button {
+            flex: 1;
+        }
+
+        .store-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: #15161f;
+            border: 1px dashed rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 42px 20px;
+            color: #9b9cb2;
+        }
+
+        /* Login & Lightbox Modals */
+        .store-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 7, 12, 0.82);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 9999;
+        }
+
+        .store-modal-backdrop.hidden {
+            display: none !important;
+        }
+
+        .store-modal-card {
+            background: #15161f;
+            border: 1px solid rgba(255, 215, 0, 0.32);
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            box-sizing: border-box;
+        }
+
+        .store-modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .store-modal-head h3 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 1.15rem;
+        }
+
+        .store-modal-close {
+            background: none;
+            border: none;
+            color: #9b9cb2;
+            font-size: 1.4rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .store-lightbox-img {
+            max-width: min(92vw, 880px);
+            max-height: 82vh;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+        }
+
+        @media (max-width: 768px) {
+            .store-wrap {
+                padding: 0 12px;
+            }
+            .seller-form-grid {
+                grid-template-columns: 1fr;
+            }
+            .store-search-input {
+                width: 100%;
+                flex: 1 1 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
     <!-- Toast Notification -->
-    <div id="toast" class="toast">Teks disalin ke clipboard!</div>
+    <div id="toast" class="toast">Berhasil!</div>
 
     <!-- ================= MODERN REFERENCE HEADER ================= -->
     <div class="site-header-holder">
@@ -39,23 +633,23 @@
                     </a>
                 </div>
 
-                <!-- Center: Nav Links with Reference Underline Indicator -->
+                <!-- Center: Nav Links -->
                 <nav class="ref-header-center">
                     <a href="index.html" class="ref-nav-item">Home</a>
-                    <a href="presets.html" class="ref-nav-item active-item">Presets</a>
+                    <a href="presets.html" class="ref-nav-item active-item">Store</a>
                     <a href="joki.html" class="ref-nav-item">Joki Genshin</a>
                     <a href="history-ff.html" class="ref-nav-item">History FF</a>
                     <a href="links.html" class="ref-nav-item">Links</a>
                 </nav>
 
-                <!-- Right: Action Pills -->
+                <!-- Right: Seller Auth & Action Pill -->
                 <div class="ref-header-right">
-                    <a href="https://discord.gg/upGJeEGKWk" target="_blank" rel="noopener noreferrer" class="ref-btn-outline">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
-                        </svg>
-                        <span>Discord</span>
-                    </a>
+                    <button type="button" id="btn-open-seller-login" class="ref-btn-outline" style="cursor:pointer;">
+                        <span>🔐 Login Seller</span>
+                    </button>
+                    <button type="button" id="btn-seller-logout" class="ref-btn-outline hidden" style="cursor:pointer; border-color: rgba(255,107,107,0.5); color:#ff8787;">
+                        <span>Logout</span>
+                    </button>
                     <a href="joki.html" class="ref-btn-solid">
                         <span>⚡ Order Joki</span>
                     </a>
@@ -64,17 +658,12 @@
         </header>
     </div>
 
-    <main>
+    <main class="store-wrap">
         <!-- Quick Copy Bar -->
-        <section class="quick-copy-bar">
+        <section class="quick-copy-bar" style="margin-bottom: 20px;">
             <div class="quick-copy-chip" onclick="copyText('085397460252', 'Nomor WhatsApp disalin!')" title="Klik untuk salin Nomor WhatsApp">
                 <span class="chip-icon">📱</span>
                 <span class="chip-text">WA: <strong>0853-9746-0252</strong></span>
-                <span class="chip-copy-icon">📋</span>
-            </div>
-            <div class="quick-copy-chip" onclick="copyText('1234567890', 'UID Free Fire disalin!')" title="Klik untuk salin UID">
-                <span class="chip-icon">🎮</span>
-                <span class="chip-text">UID: <strong>1234567890</strong></span>
                 <span class="chip-copy-icon">📋</span>
             </div>
             <div class="quick-copy-chip" onclick="copyText('rasyhze', 'Discord Tag disalin!')" title="Klik untuk salin Discord Tag">
@@ -82,38 +671,155 @@
                 <span class="chip-text">Discord: <strong>rasyhze</strong></span>
                 <span class="chip-copy-icon">📋</span>
             </div>
-            <div class="quick-copy-chip" onclick="copyText('wjwhaha5@gmail.com', 'Email disalin!')" title="Klik untuk salin Email">
-                <span class="chip-icon">✉️</span>
-                <span class="chip-text">Email: <strong>wjwhaha5@gmail.com</strong></span>
-                <span class="chip-copy-icon">📋</span>
+        </section>
+
+        <!-- ================= STORE HERO ================= -->
+        <section class="store-hero">
+            <div class="store-hero-left">
+                <div class="store-eyebrow">🛍️ LXVOID OFFICIAL STORE</div>
+                <h1>Katalog Produk & Layanan</h1>
+                <p>Pilih produk yang tersedia di bawah ini, lalu klik tombol <strong>Beli via WhatsApp</strong> untuk transaksi cepat dan aman langsung bersama admin resmi.</p>
+            </div>
+            <div class="store-hero-actions">
+                <span id="seller-role-pill" class="store-seller-pill hidden">👑 Mode Owner Aktif</span>
+                <button type="button" id="btn-toggle-seller-panel" class="store-btn-primary hidden">+ Kelola Produk</button>
             </div>
         </section>
 
-        <!-- ================= COMING SOON SECTION ================= -->
-        <section class="coming-soon-section">
-            <div class="coming-soon-card">
-                <div class="coming-soon-logo-wrap">
-                    <img src="assets/logo.png" alt="LXVOID Emblem" class="coming-soon-logo-img" loading="lazy" decoding="async">
+        <!-- ================= PANEL KELOLA PRODUK (KHUSUS OWNER / ADMIN / SELLER) ================= -->
+        <section id="seller-panel" class="seller-panel hidden">
+            <div class="seller-panel-head">
+                <h2 id="seller-form-heading">➕ Tambah Produk Baru</h2>
+                <button type="button" id="btn-reset-product-form" class="store-btn-outline">Reset Form</button>
+            </div>
+
+            <input type="hidden" id="prod-edit-id" value="">
+
+            <div class="seller-form-grid">
+                <div class="seller-field">
+                    <label for="prod-name">Nama Produk *</label>
+                    <input type="text" id="prod-name" placeholder="cth: Akun Genshin AR 58 / Preset AM 60FPS / Jasa Edit" maxlength="100">
                 </div>
-                <div class="coming-soon-badge">⚡ Segera Hadir • Coming Soon</div>
-                <h2 class="coming-soon-title">Presets & Project Files LXVOID</h2>
-                <p class="coming-soon-desc">
-                    Preset Alight Motion XML (60 FPS Beat Sync), Template CapCut Auto Velocity, serta After Effects Project Files (.aep) eksklusif sedang dalam tahap penyusunan dan pengujian kualitas. Nantikan peluncurannya segera!
-                </p>
-                <div class="coming-soon-actions">
-                    <a href="https://discord.gg/upGJeEGKWk" target="_blank" rel="noopener noreferrer" class="btn-cs-primary">
-                        💬 Gabung Discord Komunitas
-                    </a>
-                    <a href="https://api.whatsapp.com/send?phone=6285397460252" target="_blank" rel="noopener noreferrer" class="btn-cs-secondary">
-                        📱 Request Preset via WhatsApp
-                    </a>
-                    <a href="index.html" class="btn-cs-secondary">
-                        🏠 Kembali ke Home
-                    </a>
+
+                <div class="seller-field">
+                    <label for="prod-category">Kategori *</label>
+                    <input type="text" id="prod-category" list="prod-category-suggestions" placeholder="cth: Akun Game, Digital, Jasa, Preset, Top Up" maxlength="40">
+                    <datalist id="prod-category-suggestions">
+                        <option value="Akun Game"></option>
+                        <option value="Produk Digital"></option>
+                        <option value="Jasa & Layanan"></option>
+                        <option value="Preset & File"></option>
+                        <option value="Top Up & Item"></option>
+                        <option value="Lainnya"></option>
+                    </datalist>
+                </div>
+
+                <div class="seller-field">
+                    <label for="prod-price">Harga Jual (Rp) *</label>
+                    <input type="number" id="prod-price" placeholder="cth: 50000" min="0">
+                </div>
+
+                <div class="seller-field">
+                    <label for="prod-old-price">Harga Coret / Sebelum Diskon (Opsional, Rp)</label>
+                    <input type="number" id="prod-old-price" placeholder="Kosongkan jika tidak diskon" min="0">
+                </div>
+
+                <div class="seller-field">
+                    <label for="prod-status">Status Stok</label>
+                    <select id="prod-status">
+                        <option value="available">✅ Tersedia (Ready)</option>
+                        <option value="limited">🔥 Stok Terbatas</option>
+                        <option value="soldout">⛔ Habis / Sold Out</option>
+                    </select>
+                </div>
+
+                <div class="seller-field">
+                    <label for="prod-stock-label">Keterangan Stok (Opsional)</label>
+                    <input type="text" id="prod-stock-label" placeholder="cth: Sisa 3 slot / Unlimited / 1 Akun Saja" maxlength="40">
+                </div>
+
+                <div class="seller-field">
+                    <label for="prod-wa">Nomor WhatsApp Order (Opsional)</label>
+                    <input type="text" id="prod-wa" placeholder="Default: 6285397460252 (format 628...)" maxlength="20">
+                </div>
+
+                <div class="seller-field">
+                    <label for="prod-image-file">Foto Produk (Opsional, otomatis dikompres)</label>
+                    <input type="file" id="prod-image-file" accept="image/*">
+                    <div id="prod-img-preview-row" class="seller-img-preview-row hidden">
+                        <img id="prod-img-preview" class="seller-img-preview" src="" alt="Preview Produk">
+                        <button type="button" id="btn-clear-prod-img" class="store-btn-danger">Hapus Foto</button>
+                    </div>
+                </div>
+
+                <div class="seller-field full">
+                    <label for="prod-desc">Deskripsi / Spesifikasi Produk *</label>
+                    <textarea id="prod-desc" rows="3" placeholder="Tulis detail produk, fitur, spek akun, atau cara pemesanan..." maxlength="1000"></textarea>
                 </div>
             </div>
+
+            <div class="seller-form-actions">
+                <button type="button" id="btn-save-product" class="store-btn-primary">💾 Simpan & Publikasikan Produk</button>
+                <button type="button" id="btn-cancel-edit" class="store-btn-outline hidden">Batal Edit</button>
+            </div>
+
+            <!-- Khusus Owner: Kelola UID Akun Khusus Seller -->
+            <div id="owner-seller-manager" class="owner-seller-box hidden">
+                <h3>👑 Kelola Akun Khusus Seller (Khusus Owner)</h3>
+                <p style="margin:0; font-size:0.78rem; color:#9b9cb2;">
+                    Owner & Admin otomatis punya akses kelola Store. Jika ingin memberi izin ke <strong>akun khusus seller</strong> lain, masukkan <strong>User UID</strong> Firebase akun tersebut di bawah ini.
+                </p>
+                <div class="owner-seller-row">
+                    <input type="text" id="input-seller-uid" placeholder="Tempel User UID Firebase (dari Authentication -> Users)">
+                    <input type="text" id="input-seller-label" placeholder="Nama / Catatan Seller (cth: Seller Budi)">
+                    <button type="button" id="btn-add-seller-uid" class="store-btn-primary">+ Beri Akses Seller</button>
+                </div>
+                <div id="seller-uid-list" class="seller-uid-list"></div>
+            </div>
+        </section>
+
+        <!-- ================= FILTER & SEARCH ================= -->
+        <section class="store-controls">
+            <div id="store-filter-chips" class="store-filter-chips">
+                <button type="button" class="store-chip-btn active" data-cat="all">Semua Produk</button>
+            </div>
+            <input type="search" id="store-search-input" class="store-search-input" placeholder="🔍 Cari nama produk, kategori, deskripsi...">
+        </section>
+
+        <!-- ================= KATALOG PRODUK ================= -->
+        <section id="store-products-grid" class="store-grid">
+            <div class="store-empty">Memuat katalog produk...</div>
         </section>
     </main>
+
+    <!-- ================= MODAL LOGIN SELLER / ADMIN ================= -->
+    <div id="seller-login-modal" class="store-modal-backdrop hidden">
+        <div class="store-modal-card">
+            <div class="store-modal-head">
+                <h3>🔐 Login Seller / Admin / Owner</h3>
+                <button type="button" id="btn-close-login-modal" class="store-modal-close" aria-label="Tutup">&times;</button>
+            </div>
+            <p style="margin:0 0 14px; font-size:0.82rem; color:#9b9cb2; line-height:1.5;">
+                Hanya akun <strong>Owner</strong>, <strong>Admin</strong>, dan <strong>Akun Khusus Seller</strong> terdaftar yang dapat menambah atau mengubah produk.
+            </p>
+            <form id="seller-login-form" onsubmit="return false;">
+                <div class="seller-field" style="margin-bottom:12px;">
+                    <label for="seller-login-email">Email atau Username</label>
+                    <input type="text" id="seller-login-email" placeholder="cth: owner.rasyhz@rasyhz.com" autocomplete="username" required>
+                </div>
+                <div class="seller-field" style="margin-bottom:16px;">
+                    <label for="seller-login-pass">Password</label>
+                    <input type="password" id="seller-login-pass" placeholder="Password akun" autocomplete="current-password" required>
+                </div>
+                <button type="submit" id="btn-do-seller-login" class="store-btn-primary" style="width:100%;">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= LIGHTBOX PREVIEW FOTO PRODUK ================= -->
+    <div id="store-lightbox" class="store-modal-backdrop hidden">
+        <img id="store-lightbox-img" class="store-lightbox-img" src="" alt="Preview Produk">
+    </div>
 
     <!-- ================= FOOTER ================= -->
     <footer class="site-footer">
@@ -126,7 +832,7 @@
             </div>
             <div class="footer-links">
                 <a href="index.html">Home</a>
-                <a href="presets.html">Presets</a>
+                <a href="presets.html">Store</a>
                 <a href="joki.html">Joki Genshin</a>
                 <a href="history-ff.html">History FF</a>
                 <a href="links.html">Links</a>
@@ -144,9 +850,9 @@
         </a>
         <a href="presets.html" class="nav-item active">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z" />
+                <path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z" />
             </svg>
-            <span>Presets</span>
+            <span>Store</span>
         </a>
         <a href="joki.html" class="nav-item">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
@@ -169,23 +875,760 @@
     </nav>
 
     <script>
-        let toastTimer;
+        let toastTimerGlobal;
+        function showStoreToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            clearTimeout(toastTimerGlobal);
+            toast.innerText = message || 'Berhasil!';
+            if (isError) toast.classList.add('error');
+            else toast.classList.remove('error');
+            toast.classList.add('show');
+            toastTimerGlobal = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
         function copyText(text, message) {
             navigator.clipboard.writeText(text).then(() => {
-                const toast = document.getElementById('toast');
-                clearTimeout(toastTimer);
-                toast.innerText = message || 'Disalin ke clipboard!';
-                toast.classList.add('show');
-                toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+                showStoreToast(message || 'Disalin ke clipboard!');
             });
         }
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCT2JQgsl7APNAqRGz_J5kxlZ73UBJBmts",
+            authDomain: "ff-ft-1c86d.firebaseapp.com",
+            projectId: "ff-ft-1c86d",
+            storageBucket: "ff-ft-1c86d.firebasestorage.app",
+            messagingSenderId: "79295926648",
+            appId: "1:79295926648:web:10e02eb1efa666a15bb88d",
+            measurementId: "G-QL8NDHBEN9"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const DEFAULT_WA = '6285397460252';
+        const FALLBACK_PRODUCT_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'><rect width='640' height='400' fill='%2312131c'/><text x='50%25' y='46%25' font-family='sans-serif' font-size='54' text-anchor='middle' dominant-baseline='middle' fill='%2300adb5'>🛍️</text><text x='50%25' y='66%25' font-family='sans-serif' font-size='18' text-anchor='middle' fill='%23888a9e'>LXVOID STORE</text></svg>";
+
+        // Daftar UID Owner & Admin resmi (sinkron dengan firestore.rules)
+        const OWNER_UIDS = new Set(['ZWeQZa473DOOaO0zcE5fzCPmYjD2']);
+        const ADMIN_UIDS = new Set([
+            'n2RnFDvlDbTTyPfKViryqU2sRxB3',
+            '5Fg0OzcdXXQyGU5oOt6PCxVcuhs1',
+            'bs73EOYTdXchr77IPym1fA8JcRJ2',
+            'ZtAykjKV0DQJHEeqWdtfA61R8Vv1'
+        ]);
+
+        let currentUser = null;
+        let currentRole = 'guest'; // 'guest' | 'unauthorized' | 'seller' | 'admin' | 'owner'
+        let allProducts = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let pendingProductImageBase64 = null;
+
+        // DOM Elements
+        const btnOpenLogin = document.getElementById('btn-open-seller-login');
+        const btnLogout = document.getElementById('btn-seller-logout');
+        const sellerRolePill = document.getElementById('seller-role-pill');
+        const btnTogglePanel = document.getElementById('btn-toggle-seller-panel');
+        const sellerPanel = document.getElementById('seller-panel');
+        const sellerFormHeading = document.getElementById('seller-form-heading');
+        const btnResetForm = document.getElementById('btn-reset-product-form');
+        const btnCancelEdit = document.getElementById('btn-cancel-edit');
+        const btnSaveProduct = document.getElementById('btn-save-product');
+
+        const prodEditId = document.getElementById('prod-edit-id');
+        const prodName = document.getElementById('prod-name');
+        const prodCategory = document.getElementById('prod-category');
+        const prodPrice = document.getElementById('prod-price');
+        const prodOldPrice = document.getElementById('prod-old-price');
+        const prodStatus = document.getElementById('prod-status');
+        const prodStockLabel = document.getElementById('prod-stock-label');
+        const prodWa = document.getElementById('prod-wa');
+        const prodImageFile = document.getElementById('prod-image-file');
+        const prodImgPreviewRow = document.getElementById('prod-img-preview-row');
+        const prodImgPreview = document.getElementById('prod-img-preview');
+        const btnClearProdImg = document.getElementById('btn-clear-prod-img');
+        const prodDesc = document.getElementById('prod-desc');
+
+        const ownerSellerManager = document.getElementById('owner-seller-manager');
+        const inputSellerUid = document.getElementById('input-seller-uid');
+        const inputSellerLabel = document.getElementById('input-seller-label');
+        const btnAddSellerUid = document.getElementById('btn-add-seller-uid');
+        const sellerUidList = document.getElementById('seller-uid-list');
+
+        const filterChipsWrap = document.getElementById('store-filter-chips');
+        const searchInput = document.getElementById('store-search-input');
+        const productsGrid = document.getElementById('store-products-grid');
+
+        const loginModal = document.getElementById('seller-login-modal');
+        const btnCloseLoginModal = document.getElementById('btn-close-login-modal');
+        const sellerLoginEmail = document.getElementById('seller-login-email');
+        const sellerLoginPass = document.getElementById('seller-login-pass');
+        const btnDoLogin = document.getElementById('btn-do-seller-login');
+
+        const lightbox = document.getElementById('store-lightbox');
+        const lightboxImg = document.getElementById('store-lightbox-img');
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[m]);
+        }
+
+        function sanitizeImageUrl(rawUrl) {
+            const url = (rawUrl || '').trim();
+            if (!url) return '';
+            if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(url)) {
+                return url;
+            }
+            try {
+                const parsed = new URL(url);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        function sanitizeWaNumber(raw) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            if (!digits) return DEFAULT_WA;
+            if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+            if (digits.length < 9 || digits.length > 16) return DEFAULT_WA;
+            return digits;
+        }
+
+        function formatRupiah(num) {
+            const n = Number(num);
+            if (!isFinite(n) || n < 0) return 'Rp 0';
+            if (n === 0) return 'Gratis';
+            return 'Rp ' + Math.round(n).toLocaleString('id-ID');
+        }
+
+        function compressImage(file, maxDim = 900, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => reject(new Error('File gambar tidak valid'));
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => reject(new Error('Gagal membaca file'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function canManageStore() {
+            return currentRole === 'owner' || currentRole === 'admin' || currentRole === 'seller';
+        }
+
+        function canManageProduct(product) {
+            if (!currentUser || !canManageStore()) return false;
+            if (currentRole === 'owner') return true;
+            return product.sellerUid && product.sellerUid === currentUser.uid;
+        }
+
+        async function resolveUserRole(user) {
+            if (!user) return 'guest';
+            if (OWNER_UIDS.has(user.uid)) return 'owner';
+            if (ADMIN_UIDS.has(user.uid)) return 'admin';
+            try {
+                const sellerDoc = await getDoc(doc(db, 'store_sellers', user.uid));
+                if (sellerDoc.exists() && sellerDoc.data().active !== false) {
+                    return 'seller';
+                }
+            } catch (err) {
+                console.debug('Seller role check:', err.message);
+            }
+            return 'unauthorized';
+        }
+
+        function syncAuthUI() {
+            if (!currentUser) {
+                btnOpenLogin.classList.remove('hidden');
+                btnLogout.classList.add('hidden');
+                sellerRolePill.classList.add('hidden');
+                btnTogglePanel.classList.add('hidden');
+                sellerPanel.classList.add('hidden');
+                ownerSellerManager.classList.add('hidden');
+                return;
+            }
+
+            btnOpenLogin.classList.add('hidden');
+            btnLogout.classList.remove('hidden');
+
+            if (canManageStore()) {
+                sellerRolePill.classList.remove('hidden');
+                btnTogglePanel.classList.remove('hidden');
+                if (currentRole === 'owner') {
+                    sellerRolePill.textContent = '👑 Mode Owner';
+                    ownerSellerManager.classList.remove('hidden');
+                    loadSpecialSellers();
+                } else if (currentRole === 'admin') {
+                    sellerRolePill.textContent = '🛡️ Mode Admin';
+                    ownerSellerManager.classList.add('hidden');
+                } else {
+                    sellerRolePill.textContent = '🛍️ Mode Seller Khusus';
+                    ownerSellerManager.classList.add('hidden');
+                }
+            } else {
+                sellerRolePill.classList.remove('hidden');
+                sellerRolePill.textContent = '⛔ Akun Tanpa Akses Seller';
+                btnTogglePanel.classList.add('hidden');
+                sellerPanel.classList.add('hidden');
+                ownerSellerManager.classList.add('hidden');
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            currentUser = user;
+            currentRole = await resolveUserRole(user);
+            syncAuthUI();
+            renderProducts();
+        });
+
+        // Login Modal Events
+        btnOpenLogin.addEventListener('click', () => {
+            loginModal.classList.remove('hidden');
+            sellerLoginEmail.focus();
+        });
+
+        function closeLoginModal() {
+            loginModal.classList.add('hidden');
+            sellerLoginPass.value = '';
+        }
+
+        btnCloseLoginModal.addEventListener('click', closeLoginModal);
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) closeLoginModal();
+        });
+
+        btnDoLogin.addEventListener('click', async () => {
+            const rawId = sellerLoginEmail.value.trim();
+            const pass = sellerLoginPass.value;
+            if (!rawId || !pass) {
+                showStoreToast('Harap isi email/username dan password!', true);
+                return;
+            }
+
+            let targetEmail = rawId.toLowerCase();
+            if (!targetEmail.includes('@')) {
+                targetEmail = `${targetEmail}@rasyhz.com`;
+            }
+
+            btnDoLogin.disabled = true;
+            btnDoLogin.innerText = 'Memeriksa...';
+            try {
+                const cred = await signInWithEmailAndPassword(auth, targetEmail, pass);
+                const role = await resolveUserRole(cred.user);
+                closeLoginModal();
+                if (role === 'unauthorized') {
+                    showStoreToast('Login berhasil, tapi akun ini belum terdaftar sebagai Owner/Admin/Seller Khusus.', true);
+                } else {
+                    showStoreToast('Login berhasil! Anda dapat mengelola produk Store.');
+                    sellerPanel.classList.remove('hidden');
+                }
+            } catch (err) {
+                showStoreToast('Login gagal: Email atau password salah.', true);
+            } finally {
+                btnDoLogin.disabled = false;
+                btnDoLogin.innerText = 'Masuk';
+            }
+        });
+
+        btnLogout.addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+                resetProductForm();
+                showStoreToast('Berhasil logout.');
+            } catch (err) {
+                showStoreToast('Gagal logout: ' + err.message, true);
+            }
+        });
+
+        btnTogglePanel.addEventListener('click', () => {
+            sellerPanel.classList.toggle('hidden');
+            if (!sellerPanel.classList.contains('hidden')) {
+                sellerPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+
+        // Product Image Upload Preview
+        prodImageFile.addEventListener('change', async () => {
+            const file = prodImageFile.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showStoreToast('Harap pilih file gambar!', true);
+                prodImageFile.value = '';
+                return;
+            }
+            try {
+                pendingProductImageBase64 = await compressImage(file);
+                prodImgPreview.src = pendingProductImageBase64;
+                prodImgPreviewRow.classList.remove('hidden');
+            } catch (err) {
+                showStoreToast('Gagal memproses gambar: ' + err.message, true);
+            }
+        });
+
+        btnClearProdImg.addEventListener('click', () => {
+            pendingProductImageBase64 = '';
+            prodImageFile.value = '';
+            prodImgPreview.src = '';
+            prodImgPreviewRow.classList.add('hidden');
+        });
+
+        function resetProductForm() {
+            prodEditId.value = '';
+            prodName.value = '';
+            prodCategory.value = '';
+            prodPrice.value = '';
+            prodOldPrice.value = '';
+            prodStatus.value = 'available';
+            prodStockLabel.value = '';
+            prodWa.value = '';
+            prodDesc.value = '';
+            prodImageFile.value = '';
+            pendingProductImageBase64 = null;
+            prodImgPreview.src = '';
+            prodImgPreviewRow.classList.add('hidden');
+            sellerFormHeading.textContent = '➕ Tambah Produk Baru';
+            btnSaveProduct.textContent = '💾 Simpan & Publikasikan Produk';
+            btnCancelEdit.classList.add('hidden');
+        }
+
+        btnResetForm.addEventListener('click', resetProductForm);
+        btnCancelEdit.addEventListener('click', resetProductForm);
+
+        function startEditProduct(product) {
+            if (!canManageProduct(product)) {
+                showStoreToast('Anda tidak memiliki izin mengedit produk ini.', true);
+                return;
+            }
+            prodEditId.value = product.id;
+            prodName.value = product.name || '';
+            prodCategory.value = product.category || '';
+            prodPrice.value = product.price ?? '';
+            prodOldPrice.value = product.oldPrice > 0 ? product.oldPrice : '';
+            prodStatus.value = product.status || 'available';
+            prodStockLabel.value = product.stockLabel || '';
+            prodWa.value = product.whatsapp || '';
+            prodDesc.value = product.description || '';
+            prodImageFile.value = '';
+
+            const safeImg = sanitizeImageUrl(product.imageUrl);
+            pendingProductImageBase64 = null; // null = pertahankan foto lama
+            if (safeImg) {
+                prodImgPreview.src = safeImg;
+                prodImgPreviewRow.classList.remove('hidden');
+            } else {
+                prodImgPreview.src = '';
+                prodImgPreviewRow.classList.add('hidden');
+            }
+
+            sellerFormHeading.textContent = `✏️ Edit Produk: ${product.name || ''}`;
+            btnSaveProduct.textContent = '💾 Simpan Perubahan Produk';
+            btnCancelEdit.classList.remove('hidden');
+            sellerPanel.classList.remove('hidden');
+            sellerPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        btnSaveProduct.addEventListener('click', async () => {
+            if (!currentUser || !canManageStore()) {
+                showStoreToast('Akses ditolak: Login sebagai Owner, Admin, atau Seller Khusus!', true);
+                return;
+            }
+
+            const name = prodName.value.trim();
+            const category = prodCategory.value.trim() || 'Umum';
+            const price = parseFloat(prodPrice.value);
+            const oldPrice = parseFloat(prodOldPrice.value) || 0;
+            const status = prodStatus.value || 'available';
+            const stockLabel = prodStockLabel.value.trim();
+            const whatsapp = prodWa.value.trim() ? sanitizeWaNumber(prodWa.value.trim()) : DEFAULT_WA;
+            const description = prodDesc.value.trim();
+
+            if (!name || isNaN(price) || price < 0 || !description) {
+                showStoreToast('Harap isi Nama Produk, Harga yang valid, dan Deskripsi!', true);
+                return;
+            }
+
+            const editingId = prodEditId.value.trim();
+            btnSaveProduct.disabled = true;
+            btnSaveProduct.textContent = 'Menyimpan...';
+
+            try {
+                if (editingId) {
+                    const existing = allProducts.find(p => p.id === editingId);
+                    if (existing && !canManageProduct(existing)) {
+                        throw new Error('Tidak memiliki izin mengedit produk ini.');
+                    }
+
+                    const payload = {
+                        name,
+                        category,
+                        price,
+                        oldPrice: oldPrice > price ? oldPrice : 0,
+                        status,
+                        stockLabel,
+                        whatsapp,
+                        description,
+                        updatedAt: Date.now()
+                    };
+
+                    if (pendingProductImageBase64 !== null) {
+                        payload.imageUrl = pendingProductImageBase64;
+                    }
+
+                    await updateDoc(doc(db, 'store_products', editingId), payload);
+                    showStoreToast(`Produk "${name}" berhasil diperbarui!`);
+                } else {
+                    await addDoc(collection(db, 'store_products'), {
+                        name,
+                        category,
+                        price,
+                        oldPrice: oldPrice > price ? oldPrice : 0,
+                        status,
+                        stockLabel,
+                        whatsapp,
+                        description,
+                        imageUrl: pendingProductImageBase64 || '',
+                        sellerUid: currentUser.uid,
+                        sellerName: currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : 'Seller'),
+                        createdAt: Date.now(),
+                        updatedAt: Date.now()
+                    });
+                    showStoreToast(`Produk "${name}" berhasil dipublikasikan ke Store!`);
+                }
+
+                resetProductForm();
+                await loadProducts();
+            } catch (err) {
+                showStoreToast('Gagal menyimpan produk: ' + err.message, true);
+            } finally {
+                btnSaveProduct.disabled = false;
+                btnSaveProduct.textContent = prodEditId.value ? '💾 Simpan Perubahan Produk' : '💾 Simpan & Publikasikan Produk';
+            }
+        });
+
+        // ================= OWNER: KELOLA AKUN KHUSUS SELLER =================
+        async function loadSpecialSellers() {
+            if (currentRole !== 'owner') return;
+            try {
+                const snap = await getDocs(collection(db, 'store_sellers'));
+                sellerUidList.innerHTML = '';
+                if (snap.empty) {
+                    const emptyNote = document.createElement('span');
+                    emptyNote.style.cssText = 'font-size:0.78rem; color:#7c7e96;';
+                    emptyNote.textContent = 'Belum ada akun khusus seller tambahan.';
+                    sellerUidList.appendChild(emptyNote);
+                    return;
+                }
+                snap.forEach(docSnap => {
+                    const data = docSnap.data();
+                    const chip = document.createElement('span');
+                    chip.className = 'seller-uid-chip';
+                    const text = document.createElement('span');
+                    text.textContent = `${data.label || 'Seller'} (${docSnap.id})`;
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.title = 'Cabut akses seller';
+                    delBtn.textContent = '✕';
+                    delBtn.addEventListener('click', async () => {
+                        if (!confirm(`Cabut akses seller untuk "${data.label || docSnap.id}"?`)) return;
+                        try {
+                            await deleteDoc(doc(db, 'store_sellers', docSnap.id));
+                            showStoreToast('Akses seller dicabut.');
+                            loadSpecialSellers();
+                        } catch (e) {
+                            showStoreToast('Gagal mencabut akses: ' + e.message, true);
+                        }
+                    });
+                    chip.appendChild(text);
+                    chip.appendChild(delBtn);
+                    sellerUidList.appendChild(chip);
+                });
+            } catch (err) {
+                console.warn('Load sellers err:', err);
+            }
+        }
+
+        btnAddSellerUid.addEventListener('click', async () => {
+            if (currentRole !== 'owner') return;
+            const uid = inputSellerUid.value.trim();
+            const label = inputSellerLabel.value.trim() || 'Seller Khusus';
+            if (!uid || uid.length < 10) {
+                showStoreToast('Masukkan User UID Firebase yang valid!', true);
+                return;
+            }
+            btnAddSellerUid.disabled = true;
+            try {
+                await setDoc(doc(db, 'store_sellers', uid), {
+                    label,
+                    active: true,
+                    addedBy: currentUser.uid,
+                    createdAt: Date.now()
+                });
+                inputSellerUid.value = '';
+                inputSellerLabel.value = '';
+                showStoreToast(`Akses seller diberikan ke ${label}!`);
+                loadSpecialSellers();
+            } catch (err) {
+                showStoreToast('Gagal menambah seller: ' + err.message, true);
+            } finally {
+                btnAddSellerUid.disabled = false;
+            }
+        });
+
+        // ================= LOAD & RENDER PRODUK =================
+        async function loadProducts() {
+            try {
+                const q = query(collection(db, 'store_products'), orderBy('createdAt', 'desc'));
+                const snap = await getDocs(q);
+                allProducts = [];
+                snap.forEach(docSnap => {
+                    allProducts.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                renderCategoryChips();
+                renderProducts();
+            } catch (err) {
+                productsGrid.innerHTML = `<div class="store-empty">Gagal memuat produk: ${escapeHtml(err.message)}</div>`;
+            }
+        }
+
+        function renderCategoryChips() {
+            const categories = Array.from(new Set(allProducts.map(p => (p.category || 'Umum').trim()).filter(Boolean)));
+            filterChipsWrap.innerHTML = '';
+
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            allBtn.className = 'store-chip-btn' + (activeCategory === 'all' ? ' active' : '');
+            allBtn.textContent = `Semua (${allProducts.length})`;
+            allBtn.addEventListener('click', () => {
+                activeCategory = 'all';
+                renderCategoryChips();
+                renderProducts();
+            });
+            filterChipsWrap.appendChild(allBtn);
+
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'store-chip-btn' + (activeCategory === cat ? ' active' : '');
+                btn.textContent = cat;
+                btn.addEventListener('click', () => {
+                    activeCategory = cat;
+                    renderCategoryChips();
+                    renderProducts();
+                });
+                filterChipsWrap.appendChild(btn);
+            });
+        }
+
+        function renderProducts() {
+            productsGrid.innerHTML = '';
+
+            const filtered = allProducts.filter(p => {
+                if (activeCategory !== 'all' && (p.category || 'Umum') !== activeCategory) return false;
+                if (searchQuery) {
+                    const q = searchQuery.toLowerCase();
+                    const hay = `${p.name || ''} ${p.category || ''} ${p.description || ''} ${p.sellerName || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'store-empty';
+                empty.textContent = allProducts.length === 0
+                    ? 'Belum ada produk yang ditambahkan ke Store.'
+                    : 'Tidak ditemukan produk yang cocok dengan pencarian Anda.';
+                productsGrid.appendChild(empty);
+                return;
+            }
+
+            filtered.forEach(p => {
+                const card = document.createElement('article');
+                card.className = 'product-card';
+
+                const safeImg = sanitizeImageUrl(p.imageUrl) || FALLBACK_PRODUCT_IMG;
+                const status = p.status || 'available';
+                let statusText = 'Tersedia';
+                if (status === 'limited') statusText = p.stockLabel || 'Terbatas';
+                else if (status === 'soldout') statusText = 'Habis';
+                else if (p.stockLabel) statusText = p.stockLabel;
+
+                // Thumbnail
+                const thumbWrap = document.createElement('div');
+                thumbWrap.className = 'product-thumb-wrap';
+                const img = document.createElement('img');
+                img.src = safeImg;
+                img.alt = p.name || 'Produk LXVOID';
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                img.onerror = () => { img.src = FALLBACK_PRODUCT_IMG; };
+                thumbWrap.addEventListener('click', () => {
+                    lightboxImg.src = safeImg;
+                    lightbox.classList.remove('hidden');
+                });
+
+                const catBadge = document.createElement('span');
+                catBadge.className = 'product-cat-badge';
+                catBadge.textContent = p.category || 'Umum';
+
+                const statusBadge = document.createElement('span');
+                statusBadge.className = `product-status-badge ${status === 'soldout' ? 'soldout' : (status === 'limited' ? 'limited' : 'available')}`;
+                statusBadge.textContent = statusText;
+
+                thumbWrap.appendChild(img);
+                thumbWrap.appendChild(catBadge);
+                thumbWrap.appendChild(statusBadge);
+
+                // Body
+                const body = document.createElement('div');
+                body.className = 'product-body';
+
+                const title = document.createElement('h3');
+                title.className = 'product-title';
+                title.textContent = p.name || 'Produk';
+
+                const priceRow = document.createElement('div');
+                priceRow.className = 'product-price-row';
+                const priceEl = document.createElement('span');
+                priceEl.className = 'product-price';
+                priceEl.textContent = formatRupiah(p.price);
+                priceRow.appendChild(priceEl);
+
+                if (Number(p.oldPrice) > Number(p.price)) {
+                    const oldEl = document.createElement('span');
+                    oldEl.className = 'product-old-price';
+                    oldEl.textContent = formatRupiah(p.oldPrice);
+                    priceRow.appendChild(oldEl);
+                }
+
+                const desc = document.createElement('p');
+                desc.className = 'product-desc';
+                desc.textContent = p.description || '';
+
+                const meta = document.createElement('div');
+                meta.className = 'product-meta';
+                const sellerSpan = document.createElement('span');
+                sellerSpan.textContent = `👤 ${p.sellerName || 'LXVOID Store'}`;
+                const dateSpan = document.createElement('span');
+                dateSpan.textContent = p.createdAt ? new Date(p.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+                meta.appendChild(sellerSpan);
+                meta.appendChild(dateSpan);
+
+                // WhatsApp Order Button
+                const waNum = sanitizeWaNumber(p.whatsapp);
+                const orderMsg = `Halo Admin LXVOID Store, saya ingin memesan produk:\n\n• Produk: ${p.name}\n• Kategori: ${p.category || 'Umum'}\n• Harga: ${formatRupiah(p.price)}\n\nApakah masih tersedia?`;
+                const orderLink = document.createElement('a');
+                orderLink.className = 'product-order-btn' + (status === 'soldout' ? ' disabled' : '');
+                if (status !== 'soldout') {
+                    orderLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent(orderMsg)}`;
+                    orderLink.target = '_blank';
+                    orderLink.rel = 'noopener noreferrer';
+                    orderLink.textContent = '🛒 Beli via WhatsApp';
+                } else {
+                    orderLink.textContent = '⛔ Stok Habis';
+                }
+
+                body.appendChild(title);
+                body.appendChild(priceRow);
+                body.appendChild(desc);
+                body.appendChild(meta);
+                body.appendChild(orderLink);
+
+                // Edit & Delete Buttons for Authorized Owner/Seller
+                if (canManageProduct(p)) {
+                    const manageRow = document.createElement('div');
+                    manageRow.className = 'product-manage-row';
+
+                    const editBtn = document.createElement('button');
+                    editBtn.type = 'button';
+                    editBtn.className = 'store-btn-outline';
+                    editBtn.textContent = '✏️ Edit';
+                    editBtn.addEventListener('click', () => startEditProduct(p));
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'store-btn-danger';
+                    delBtn.textContent = '🗑️ Hapus';
+                    delBtn.addEventListener('click', async () => {
+                        if (!confirm(`Hapus produk "${p.name}" dari Store?`)) return;
+                        try {
+                            await deleteDoc(doc(db, 'store_products', p.id));
+                            showStoreToast(`Produk "${p.name}" berhasil dihapus.`);
+                            await loadProducts();
+                        } catch (err) {
+                            showStoreToast('Gagal menghapus: ' + err.message, true);
+                        }
+                    });
+
+                    manageRow.appendChild(editBtn);
+                    manageRow.appendChild(delBtn);
+                    body.appendChild(manageRow);
+                }
+
+                card.appendChild(thumbWrap);
+                card.appendChild(body);
+                productsGrid.appendChild(card);
+            });
+        }
+
+        searchInput.addEventListener('input', () => {
+            searchQuery = searchInput.value.trim();
+            renderProducts();
+        });
+
+        lightbox.addEventListener('click', () => {
+            lightbox.classList.add('hidden');
+            lightboxImg.src = '';
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLoginModal();
+                lightbox.classList.add('hidden');
+            }
+        });
 
         // ================= VISITOR COUNTER =================
         async function handleVisitorCounter() {
             const projectId = 'ff-ft-1c86d';
             const baseUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
             let count = 1281;
-
             try {
                 const res = await fetch(`${baseUrl}/site_stats/visitors`);
                 if (res.ok) {
@@ -193,145 +1636,15 @@
                     const val = data.fields?.count?.integerValue;
                     if (val) count = parseInt(val, 10);
                 }
-            } catch (err) {
-                console.warn('Visitor counter error:', err);
-            }
-
+            } catch (err) {}
             const formatted = Number(count).toLocaleString('id-ID');
             document.querySelectorAll('.visitor-count-text').forEach(el => el.textContent = formatted);
         }
 
-        // ================= AUDIO PREVIEW SYNTHESIZER =================
-        let currentAudioCtx = null;
-        let currentPreviewTrack = null;
-        let currentPreviewBtn = null;
-        let previewTimeout = null;
-
-        function stopAudioPreview() {
-            if (previewTimeout) {
-                clearTimeout(previewTimeout);
-                previewTimeout = null;
-            }
-            if (currentAudioCtx) {
-                try {
-                    currentAudioCtx.close();
-                } catch (e) {}
-                currentAudioCtx = null;
-            }
-            if (currentPreviewBtn) {
-                currentPreviewBtn.classList.remove('playing');
-                const icon = currentPreviewBtn.querySelector('.audio-btn-icon');
-                const text = currentPreviewBtn.querySelector('.audio-btn-text');
-                if (icon) icon.innerText = '▶';
-                if (text) text.innerText = 'Preview Beat';
-                const eq = currentPreviewBtn.parentElement.querySelector('.equalizer-bars');
-                if (eq) eq.classList.remove('active');
-                currentPreviewBtn = null;
-            }
-            currentPreviewTrack = null;
-        }
-
-        function toggleAudioPreview(trackId, btn) {
-            if (currentPreviewTrack === trackId) {
-                stopAudioPreview();
-                return;
-            }
-            stopAudioPreview();
-
-            currentPreviewTrack = trackId;
-            currentPreviewBtn = btn;
-            btn.classList.add('playing');
-            const icon = btn.querySelector('.audio-btn-icon');
-            const text = btn.querySelector('.audio-btn-text');
-            if (icon) icon.innerText = '⏸';
-            if (text) text.innerText = 'Stop';
-            const eq = btn.parentElement.querySelector('.equalizer-bars');
-            if (eq) eq.classList.add('active');
-
-            try {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContext) return;
-                const ctx = new AudioContext();
-                currentAudioCtx = ctx;
-
-                playSyntheticBeat(ctx, trackId);
-
-                previewTimeout = setTimeout(() => {
-                    stopAudioPreview();
-                }, 10000);
-            } catch (e) {
-                console.warn('Audio preview error:', e);
-                stopAudioPreview();
-            }
-        }
-
-        function playSyntheticBeat(ctx, trackId) {
-            const now = ctx.currentTime + 0.05;
-            const bpm = trackId === 2 ? 140 : (trackId === 3 ? 96 : 128);
-            const step = 60 / bpm / 4;
-            const totalSteps = 32;
-
-            for (let i = 0; i < totalSteps; i++) {
-                const t = now + i * step;
-                if (i % 8 === 0 || (trackId === 1 && (i === 6 || i === 14 || i === 22 || i === 30))) {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(trackId === 3 ? 110 : 150, t);
-                    osc.frequency.exponentialRampToValueAtTime(32, t + 0.18);
-                    gain.gain.setValueAtTime(0.7, t);
-                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(t);
-                    osc.stop(t + 0.25);
-                }
-                if (i % 8 === 4) {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(220, t);
-                    gain.gain.setValueAtTime(0.35, t);
-                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(t);
-                    osc.stop(t + 0.16);
-                }
-                if (i % 2 === 0) {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'square';
-                    osc.frequency.setValueAtTime(5500, t);
-                    gain.gain.setValueAtTime(0.07, t);
-                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(t);
-                    osc.stop(t + 0.05);
-                }
-                if (trackId === 1 && (i === 0 || i === 6 || i === 12 || i === 16 || i === 22 || i === 28)) {
-                    const bass = ctx.createOscillator();
-                    const bassGain = ctx.createGain();
-                    bass.type = 'sawtooth';
-                    const freq = i < 16 ? 55 : 65.4;
-                    bass.frequency.setValueAtTime(freq, t);
-                    bassGain.gain.setValueAtTime(0.2, t);
-                    bassGain.gain.exponentialRampToValueAtTime(0.001, t + step * 3);
-                    bass.connect(bassGain);
-                    bassGain.connect(ctx.destination);
-                    bass.start(t);
-                    bass.stop(t + step * 3.5);
-                }
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            handleVisitorCounter();
-        });
+        loadProducts();
+        handleVisitorCounter();
     </script>
     <script defer src="site-features.js"></script>
 </body>
 
 </html>
-

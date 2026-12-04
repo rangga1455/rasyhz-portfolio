@@ -25,6 +25,14 @@ service cloud.firestore {
       );
     }
 
+    function isStoreSeller() {
+      return isAdmin() || (
+        isSignedIn()
+        && exists(/databases/$(database)/documents/store_sellers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/store_sellers/$(request.auth.uid)).data.active != false
+      );
+    }
+
     // ================= PROFIL ADMIN =================
     // Ditutup dari akses publik agar daftar email/username admin tidak bocor
     match /admin_profiles/{uid} {
@@ -104,6 +112,29 @@ service cloud.firestore {
         && resource.data.count is int
         && request.resource.data.count == resource.data.count + 1;
       allow create, delete: if isOwner();
+    }
+
+    // ================= AKUN KHUSUS SELLER STORE =================
+    // Hanya Owner yang bisa menambah/mencabut akun khusus seller
+    match /store_sellers/{uid} {
+      allow read: if isOwner() || (isSignedIn() && request.auth.uid == uid);
+      allow write: if isOwner();
+    }
+
+    // ================= PRODUK LXVOID STORE =================
+    // Publik boleh melihat katalog; hanya Owner, Admin, & Seller Khusus yang bisa kelola
+    match /store_products/{productId} {
+      allow read: if true;
+      allow create: if isStoreSeller()
+        && request.resource.data.sellerUid == request.auth.uid;
+      allow update: if isOwner()
+        || (
+          isStoreSeller()
+          && resource.data.sellerUid == request.auth.uid
+          && request.resource.data.sellerUid == resource.data.sellerUid
+        );
+      allow delete: if isOwner()
+        || (isStoreSeller() && resource.data.sellerUid == request.auth.uid);
     }
 
     // ================= DEFAULT DENY =================
