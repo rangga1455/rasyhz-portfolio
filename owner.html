@@ -781,8 +781,55 @@
             toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 3000);
         }
 
-        function isOwnerEmail(email) {
-            return email && email.toLowerCase().trim().startsWith('owner');
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[m]);
+        }
+
+        function sanitizeNavUrl(rawUrl) {
+            const url = (rawUrl || '').trim();
+            if (!url) return '';
+            if (/^(https?:\/\/|\/(?!\/)|[a-zA-Z0-9._-]+\.html(?:[?#].*)?$|#)/i.test(url)) {
+                return url;
+            }
+            return '';
+        }
+
+        function sanitizeHttpUrl(rawUrl) {
+            const url = (rawUrl || '').trim();
+            if (!url) return '';
+            try {
+                const parsed = new URL(url);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        function sanitizeImageUrl(rawUrl) {
+            const url = (rawUrl || '').trim();
+            if (!url) return '';
+            if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(url)) {
+                return url;
+            }
+            return sanitizeHttpUrl(url);
+        }
+
+        // Daftar email & UID Owner yang diizinkan (jangan pakai startsWith agar tidak bisa dibypass akun baru)
+        const OWNER_EMAILS = new Set(['owner.rasyhz@rasyhz.com']);
+        const OWNER_UIDS = new Set(['UvcLDXBMf9Q55HRpzhkRY1TKv5A2']);
+
+        function isOwnerEmail(email, uid = '') {
+            if (uid && OWNER_UIDS.has(uid)) return true;
+            if (!email) return false;
+            return OWNER_EMAILS.has(email.toLowerCase().trim());
         }
 
         // ================= AUTH GUARD =================
@@ -793,7 +840,7 @@
                 ownerDashboardContent.classList.add('hidden');
             } else {
                 const email = user.email || '';
-                if (isOwnerEmail(email)) {
+                if (isOwnerEmail(email, user.uid)) {
                     ownerLoginView.classList.add('hidden');
                     ownerDeniedView.classList.add('hidden');
                     ownerDashboardContent.classList.remove('hidden');
@@ -811,7 +858,7 @@
             }
         });
 
-        // Login Handler
+        // Login Handler (tidak lagi membaca koleksi admin_profiles secara publik sebelum login)
         btnDoOwnerLogin.addEventListener('click', async () => {
             const rawIdentifier = ownerEmailInput.value.trim();
             const pass = ownerPassInput.value;
@@ -825,34 +872,12 @@
 
             try {
                 let targetEmail = rawIdentifier.toLowerCase();
-
-                // Cek pencocokan username di Firestore admin_profiles
                 if (!targetEmail.includes('@')) {
-                    try {
-                        const profilesSnap = await getDocs(collection(db, "admin_profiles"));
-                        profilesSnap.forEach(docSnap => {
-                            const data = docSnap.data();
-                            if (data.username && data.username.trim().toLowerCase() === targetEmail) {
-                                targetEmail = data.email.toLowerCase();
-                            }
-                            if (!targetEmail.includes('@') && data.email) {
-                                const prefix = data.email.split('@')[0].toLowerCase();
-                                if (prefix === targetEmail) {
-                                    targetEmail = data.email.toLowerCase();
-                                }
-                            }
-                        });
-                    } catch (e) {
-                        console.warn("Lookup admin profile:", e);
-                    }
-                }
-
-                if (!targetEmail.includes('@')) {
-                    targetEmail = `${rawIdentifier.toLowerCase()}@rasyhz.com`;
+                    targetEmail = `${targetEmail}@rasyhz.com`;
                 }
 
                 if (!isOwnerEmail(targetEmail)) {
-                    showToast("Hanya akun dengan awalan 'owner' (cth: owner@rasyhz.com) yang dapat masuk ke halaman ini!", true);
+                    showToast("Akses ditolak: Hanya akun Owner resmi yang dapat masuk ke halaman ini!", true);
                     btnDoOwnerLogin.innerText = "Masuk sebagai Owner 👑";
                     btnDoOwnerLogin.disabled = false;
                     return;
@@ -927,6 +952,13 @@
         }
 
         btnSaveAnnouncement.addEventListener('click', async () => {
+            const rawUrl = announcementUrlInput.value.trim();
+            const safeUrl = sanitizeNavUrl(rawUrl);
+            if (rawUrl && !safeUrl) {
+                showToast("Link tujuan tidak valid! Gunakan link https://, http://, atau halaman .html yang aman.", true);
+                return;
+            }
+
             btnSaveAnnouncement.innerText = "Menyimpan...";
             btnSaveAnnouncement.disabled = true;
             try {
@@ -934,7 +966,7 @@
                 await setDoc(docRef, {
                     active: announcementActiveToggle.checked,
                     tag: announcementTagInput.value.trim() || 'INFO RESMI',
-                    url: announcementUrlInput.value.trim(),
+                    url: safeUrl,
                     text: announcementTextInput.value.trim(),
                     updatedAt: Date.now(),
                     updatedBy: auth.currentUser?.email || 'owner'
@@ -961,19 +993,21 @@
                 snap.forEach(docSnap => {
                     const p = docSnap.data();
                     const tr = document.createElement('tr');
-                    const valStr = p.type === 'percent' ? `${p.value}%` : `Rp ${Number(p.value).toLocaleString('id-ID')}`;
-                    const minStr = p.minOrder > 0 ? `Rp ${Number(p.minOrder).toLocaleString('id-ID')}` : 'Tanpa Min.';
+                    const valStr = p.type === 'percent' ? `${Number(p.value) || 0}%` : `Rp ${(Number(p.value) || 0).toLocaleString('id-ID')}`;
+                    const minStr = Number(p.minOrder) > 0 ? `Rp ${Number(p.minOrder).toLocaleString('id-ID')}` : 'Tanpa Min.';
                     const statusClass = p.active ? 'active' : 'inactive';
                     const statusText = p.active ? 'Aktif' : 'Nonaktif';
+                    const safeCode = escapeHtml(p.code || docSnap.id);
+                    const safeDocId = escapeHtml(docSnap.id);
 
                     tr.innerHTML = `
-                        <td data-label="Kode Kupon"><strong style="color:#00adb5; letter-spacing:1px; font-size:0.95rem;">${p.code}</strong></td>
-                        <td data-label="Tipe & Nilai">${valStr}</td>
-                        <td data-label="Min. Belanja">${minStr}</td>
+                        <td data-label="Kode Kupon"><strong style="color:#00adb5; letter-spacing:1px; font-size:0.95rem;">${safeCode}</strong></td>
+                        <td data-label="Tipe & Nilai">${escapeHtml(valStr)}</td>
+                        <td data-label="Min. Belanja">${escapeHtml(minStr)}</td>
                         <td data-label="Status"><span class="owner-status-pill ${statusClass}">${statusText}</span></td>
                         <td data-label="Aksi">
-                            <button type="button" class="btn-action-sm btn-toggle-sm" data-id="${docSnap.id}" data-active="${p.active}">${p.active ? 'Nonaktifkan' : 'Aktifkan'}</button>
-                            <button type="button" class="btn-action-sm btn-del-sm" data-id="${docSnap.id}" data-code="${p.code}">Hapus</button>
+                            <button type="button" class="btn-action-sm btn-toggle-sm" data-id="${safeDocId}" data-active="${!!p.active}">${p.active ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                            <button type="button" class="btn-action-sm btn-del-sm" data-id="${safeDocId}" data-code="${safeCode}">Hapus</button>
                         </td>
                     `;
 
@@ -1007,7 +1041,7 @@
                     promoListBody.appendChild(tr);
                 });
             } catch (err) {
-                promoListBody.innerHTML = `<tr><td colspan="5" style="color:#ff5252; padding:15px;">Gagal memuat kode promo: ${err.message}</td></tr>`;
+                promoListBody.innerHTML = `<tr><td colspan="5" style="color:#ff5252; padding:15px;">Gagal memuat kode promo: ${escapeHtml(err.message)}</td></tr>`;
             }
         }
 
@@ -1017,8 +1051,12 @@
             const val = parseFloat(promoValueInput.value);
             const min = parseFloat(promoMinInput.value) || 0;
 
-            if (!code || isNaN(val) || val <= 0) {
-                showToast("Harap isi kode kupon dan nilai diskon yang valid!", true);
+            if (!code || !/^[A-Z0-9_-]{2,40}$/.test(code)) {
+                showToast("Kode kupon hanya boleh berisi huruf, angka, tanda '-' atau '_' (2-40 karakter)!", true);
+                return;
+            }
+            if (isNaN(val) || val <= 0 || (type === 'percent' && val > 100)) {
+                showToast("Harap isi nilai diskon yang valid (1-100 untuk persen)!", true);
                 return;
             }
 
@@ -1026,7 +1064,8 @@
             btnSavePromo.disabled = true;
 
             try {
-                await addDoc(collection(db, "joki_promos"), {
+                // Gunakan Document ID = kode promo agar joki.html cukup getDoc per kode tanpa list semua promo
+                await setDoc(doc(db, "joki_promos", code), {
                     code: code,
                     type: type, // 'percent' | 'fixed'
                     value: val,
@@ -1104,26 +1143,29 @@
                     const card = document.createElement('div');
                     card.className = 'testi-card';
 
-                    let starsHtml = '⭐'.repeat(t.stars || 5);
-                    let imgHtml = t.imageUrl
-                        ? `<div class="testi-thumb-wrap" style="margin-top:10px;"><img src="${t.imageUrl}" alt="Bukti Testimoni" loading="lazy" decoding="async"></div>`
+                    const safeStars = Math.min(5, Math.max(1, parseInt(t.stars, 10) || 5));
+                    let starsHtml = '⭐'.repeat(safeStars);
+                    const safeImgUrl = sanitizeImageUrl(t.imageUrl);
+                    let imgHtml = safeImgUrl
+                        ? `<div class="testi-thumb-wrap" style="margin-top:10px;"><img src="${escapeHtml(safeImgUrl)}" alt="Bukti Testimoni" loading="lazy" decoding="async"></div>`
                         : '';
+                    const safeDocId = escapeHtml(docSnap.id);
 
                     card.innerHTML = `
                         <div>
                             <div class="testi-header">
                                 <div>
-                                    <div class="testi-author">${t.author || 'Pelanggan'}</div>
-                                    <span class="testi-service">${t.service || 'Joki Genshin'}</span>
+                                    <div class="testi-author">${escapeHtml(t.author || 'Pelanggan')}</div>
+                                    <span class="testi-service">${escapeHtml(t.service || 'Joki Genshin')}</span>
                                 </div>
                                 <span class="testi-stars">${starsHtml}</span>
                             </div>
-                            <p class="testi-body">"${t.body || ''}"</p>
+                            <p class="testi-body">"${escapeHtml(t.body || '')}"</p>
                             ${imgHtml}
                         </div>
                         <div style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center;">
-                            <small style="color:#777; font-size:0.7rem;">${new Date(t.createdAt).toLocaleDateString('id-ID')}</small>
-                            <button type="button" class="btn-action-sm btn-del-sm" data-id="${docSnap.id}">Hapus</button>
+                            <small style="color:#777; font-size:0.7rem;">${escapeHtml(new Date(t.createdAt).toLocaleDateString('id-ID'))}</small>
+                            <button type="button" class="btn-action-sm btn-del-sm" data-id="${safeDocId}">Hapus</button>
                         </div>
                     `;
 
@@ -1142,7 +1184,7 @@
                     testiListGrid.appendChild(card);
                 });
             } catch (err) {
-                testiListGrid.innerHTML = `<p style="color:#ff5252; grid-column:1/-1;">Gagal memuat testimoni: ${err.message}</p>`;
+                testiListGrid.innerHTML = `<p style="color:#ff5252; grid-column:1/-1;">Gagal memuat testimoni: ${escapeHtml(err.message)}</p>`;
             }
         }
 
@@ -1247,10 +1289,12 @@
                 };
             }
 
-            // 4. Direct audio stream (.mp3, .m4a, dll)
+            // 4. Direct audio stream (.mp3, .m4a, dll) — wajib http/https
+            const safeHttp = sanitizeHttpUrl(url);
+            if (!safeHttp) return null;
             return {
                 type: 'direct',
-                url: url
+                url: safeHttp
             };
         }
 
@@ -1281,19 +1325,22 @@
 
                     const statusClass = m.active !== false ? 'active' : 'inactive';
                     const statusText = m.active !== false ? 'Aktif' : 'Nonaktif';
+                    const safeTitle = escapeHtml(m.title || 'Tanpa Judul');
+                    const safeArtist = escapeHtml(m.artist || 'Custom Audio');
+                    const safeDocId = escapeHtml(docSnap.id);
 
                     tr.innerHTML = `
                         <td data-label="Lagu & Artis">
                             <div class="music-table-title-block">
-                                <strong style="color:#ffffff; font-size:0.9rem; display:block; word-break:break-word;">${m.title}</strong>
-                                <div style="color:#8f90a6; font-size:0.75rem; margin-top:2px;">${m.artist || 'Custom Audio'}</div>
+                                <strong style="color:#ffffff; font-size:0.9rem; display:block; word-break:break-word;">${safeTitle}</strong>
+                                <div style="color:#8f90a6; font-size:0.75rem; margin-top:2px;">${safeArtist}</div>
                             </div>
                         </td>
                         <td data-label="Tipe Sumber">${typeBadge}</td>
                         <td data-label="Status"><span class="owner-status-pill ${statusClass}">${statusText}</span></td>
                         <td data-label="Aksi" class="td-actions">
-                            <button type="button" class="btn-action-sm btn-toggle-sm" data-id="${docSnap.id}" data-active="${m.active !== false}">${m.active !== false ? 'Nonaktifkan' : 'Aktifkan'}</button>
-                            <button type="button" class="btn-action-sm btn-del-sm" data-id="${docSnap.id}" data-title="${m.title}">Hapus</button>
+                            <button type="button" class="btn-action-sm btn-toggle-sm" data-id="${safeDocId}" data-active="${m.active !== false}">${m.active !== false ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                            <button type="button" class="btn-action-sm btn-del-sm" data-id="${safeDocId}" data-title="${safeTitle}">Hapus</button>
                         </td>
                     `;
 
@@ -1348,7 +1395,7 @@
                     customMusicListBody.appendChild(tr);
                 });
             } catch (err) {
-                customMusicListBody.innerHTML = `<tr><td colspan="4" style="color:#ff5252; padding:15px;">Gagal memuat musik: ${err.message}</td></tr>`;
+                customMusicListBody.innerHTML = `<tr><td colspan="4" style="color:#ff5252; padding:15px;">Gagal memuat musik: ${escapeHtml(err.message)}</td></tr>`;
             }
         }
 

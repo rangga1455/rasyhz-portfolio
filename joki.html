@@ -2392,30 +2392,38 @@
                 return;
             }
 
+            if (!/^[A-Z0-9_-]{2,40}$/.test(code)) {
+                activeAppliedPromo = null;
+                if (msgEl) {
+                    msgEl.className = 'promo-status-msg error';
+                    msgEl.textContent = 'Format kode kupon tidak valid.';
+                }
+                updateCheckoutSummary();
+                return;
+            }
+
             if (btn) { btn.disabled = true; btn.innerText = 'Cek...'; }
 
             try {
                 const projectId = 'ff-ft-1c86d';
-                const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/joki_promos`;
+                // Ambil hanya 1 dokumen berdasarkan Document ID = kode promo (tidak lagi men-download seluruh koleksi)
+                const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/joki_promos/${encodeURIComponent(code)}`;
                 const res = await fetch(url);
-                if (!res.ok) throw new Error('Gagal memeriksa database promo');
-                const data = await res.json();
-                const docs = data.documents || [];
-
                 let matched = null;
-                for (const d of docs) {
-                    const fields = d.fields;
-                    if (fields && fields.code && fields.code.stringValue === code) {
-                        if (fields.active?.booleanValue) {
-                            matched = {
-                                code: fields.code.stringValue,
-                                type: fields.type?.stringValue || 'percent',
-                                value: parseFloat(fields.value?.doubleValue || fields.value?.integerValue || 0),
-                                minOrder: parseFloat(fields.minOrder?.doubleValue || fields.minOrder?.integerValue || 0)
-                            };
-                            break;
-                        }
+
+                if (res.ok) {
+                    const docData = await res.json();
+                    const fields = docData.fields;
+                    if (fields && fields.active?.booleanValue) {
+                        matched = {
+                            code: fields.code?.stringValue || code,
+                            type: fields.type?.stringValue || 'percent',
+                            value: parseFloat(fields.value?.doubleValue || fields.value?.integerValue || 0),
+                            minOrder: parseFloat(fields.minOrder?.doubleValue || fields.minOrder?.integerValue || 0)
+                        };
                     }
+                } else if (res.status !== 404 && res.status !== 403) {
+                    throw new Error('Gagal memeriksa database promo');
                 }
 
                 if (matched) {
@@ -2632,6 +2640,21 @@
             window.open(url, '_blank');
         }
 
+        function sanitizeTestiImageUrl(rawUrl) {
+            const url = (rawUrl || '').trim();
+            if (!url) return '';
+            if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(url)) {
+                return url;
+            }
+            try {
+                const parsed = new URL(url);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (e) {}
+            return '';
+        }
+
         // ================= TESTIMONI PELANGGAN (FIRESTORE) =================
         async function loadPublicJokiTestimonials() {
             const grid = document.getElementById('joki-public-testimonials-grid');
@@ -2656,14 +2679,13 @@
                     if (!f) return;
                     const author = f.author?.stringValue || 'Pelanggan';
                     const service = f.service?.stringValue || 'Joki Genshin Impact';
-                    const stars = parseInt(f.stars?.integerValue || '5', 10);
+                    const stars = Math.min(5, Math.max(1, parseInt(f.stars?.integerValue || '5', 10) || 5));
                     const body = f.body?.stringValue || '';
-                    const imageUrl = f.imageUrl?.stringValue || '';
+                    const safeImageUrl = sanitizeTestiImageUrl(f.imageUrl?.stringValue || '');
 
                     const card = document.createElement('div');
                     card.className = 'testi-card';
                     let starsHtml = '⭐'.repeat(stars);
-                    let imgHtml = imageUrl ? `<div class="testi-thumb-wrap" onclick="window.open('${escapeHtml(imageUrl)}', '_blank')"><img src="${escapeHtml(imageUrl)}" alt="Bukti Testimoni" loading="lazy" decoding="async"></div>` : '';
 
                     card.innerHTML = `
                         <div>
@@ -2676,8 +2698,23 @@
                             </div>
                             <p class="testi-body">"${escapeHtml(body)}"</p>
                         </div>
-                        ${imgHtml}
                     `;
+
+                    if (safeImageUrl) {
+                        const thumbWrap = document.createElement('div');
+                        thumbWrap.className = 'testi-thumb-wrap';
+                        const img = document.createElement('img');
+                        img.src = safeImageUrl;
+                        img.alt = 'Bukti Testimoni';
+                        img.loading = 'lazy';
+                        img.decoding = 'async';
+                        thumbWrap.appendChild(img);
+                        thumbWrap.addEventListener('click', () => {
+                            window.open(safeImageUrl, '_blank', 'noopener,noreferrer');
+                        });
+                        card.appendChild(thumbWrap);
+                    }
+
                     grid.appendChild(card);
                 });
             } catch (e) {

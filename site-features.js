@@ -31,7 +31,7 @@
             const active = fields.active?.booleanValue;
             const text = fields.text?.stringValue;
             const tag = fields.tag?.stringValue || 'INFO RESMI';
-            const url = fields.url?.stringValue;
+            const safeUrl = sanitizeSafeUrl(fields.url?.stringValue);
 
             if (active && text) {
                 const bar = document.createElement('div');
@@ -39,8 +39,8 @@
                 bar.id = 'global-announcement-bar';
 
                 let contentHtml = `<span class="announcement-tag">📢 ${escapeHtml(tag)}</span>`;
-                if (url) {
-                    contentHtml += `<span class="announcement-text"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)}</a></span>`;
+                if (safeUrl) {
+                    contentHtml += `<span class="announcement-text"><a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)}</a></span>`;
                 } else {
                     contentHtml += `<span class="announcement-text">${escapeHtml(text)}</span>`;
                 }
@@ -68,6 +68,27 @@
     function escapeHtml(str) {
         if (!str) return '';
         return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+    }
+
+    function sanitizeSafeUrl(rawUrl) {
+        const url = (rawUrl || '').trim();
+        if (!url) return '';
+        if (/^(https?:\/\/|\/(?!\/)|[a-zA-Z0-9._-]+\.html(?:[?#].*)?$|#)/i.test(url)) {
+            return url;
+        }
+        return '';
+    }
+
+    function sanitizeHttpUrl(rawUrl) {
+        const url = (rawUrl || '').trim();
+        if (!url) return '';
+        try {
+            const parsed = new URL(url);
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                return parsed.href;
+            }
+        } catch (e) {}
+        return '';
     }
 
     // ================= 2. TRENDING & CUSTOM OWNER PLAYLIST =================
@@ -165,10 +186,12 @@
                 const type = f.type?.stringValue || 'direct'; // 'youtube' | 'direct' | 'uploaded'
                 const title = f.title?.stringValue || 'Custom Track';
                 const artist = f.artist?.stringValue || 'Custom Music';
-                const trackUrl = f.url?.stringValue || '';
-                const youtubeId = f.youtubeId?.stringValue || '';
+                const trackUrl = type === 'direct' ? sanitizeHttpUrl(f.url?.stringValue || '') : (f.url?.stringValue || '');
+                const youtubeId = (f.youtubeId?.stringValue || '').replace(/[^a-zA-Z0-9_-]/g, '');
                 const numChunks = parseInt(f.numChunks?.integerValue || '0', 10);
                 const mimeType = f.mimeType?.stringValue || 'audio/mpeg';
+
+                if (type === 'direct' && !trackUrl) return;
 
                 customList.push({
                     id: id,

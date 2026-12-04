@@ -392,7 +392,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
-        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, getDoc, setDoc, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, getDoc, setDoc, updateDoc, query, orderBy, increment } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCT2JQgsl7APNAqRGz_J5kxlZ73UBJBmts",
@@ -575,45 +575,53 @@
             }, 3000);
         }
 
+        function sanitizeImageUrl(rawUrl) {
+            const url = (rawUrl || '').trim();
+            if (!url) return '';
+            if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(url)) {
+                return url;
+            }
+            try {
+                const parsed = new URL(url);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (e) {}
+            return '';
+        }
+
         // ================= PERMISSION & ROLE SYSTEM (OWNER vs ADMIN) =================
-        // Email yang berawalan 'owner' (cth: owner@rasyhz.com, owner1@...) adalah Owner
+        // Daftar email & UID Owner resmi (jangan pakai startsWith agar tidak bisa dibypass)
+        const OWNER_EMAILS = new Set(['owner.rasyhz@rasyhz.com']);
+        const OWNER_UIDS = new Set(['UvcLDXBMf9Q55HRpzhkRY1TKv5A2']);
+
         function isCurrentUserOwner() {
             if (!auth.currentUser) return false;
+            if (OWNER_UIDS.has(auth.currentUser.uid)) return true;
             const email = (auth.currentUser.email || '').toLowerCase().trim();
-            return email.startsWith('owner');
+            return OWNER_EMAILS.has(email);
         }
 
         // Cek apakah user berhak mengedit / menghapus post
         // Aturan:
         // 1. Owner berhak mengedit & menghapus SEMUA postingan siapapun
-        // 2. Admin biasa HANYA berhak mengedit & menghapus postingan miliknya sendiri
+        // 2. Admin biasa HANYA berhak mengedit & menghapus postingan miliknya sendiri (berdasarkan UID)
         function canManagePost(postData) {
             if (!isAdmin || !auth.currentUser) return false;
 
             // 1. Owner punya akses tak terbatas
             if (isCurrentUserOwner()) return true;
 
-            // 2. Admin biasa dicocokkan dengan postingannya
+            // 2. Admin biasa hanya dicocokkan berdasarkan UID (atau email jika postingan lama belum punya UID)
             const currentUid = auth.currentUser.uid;
             const currentEmail = (auth.currentUser.email || '').toLowerCase().trim();
-            const currentUsername = (currentAdminProfile.username || '').toLowerCase().trim();
-            const emailPrefix = currentEmail.split('@')[0];
 
-            // Cek kecocokan UID pengunggah
             if (postData.uploaderUid && currentUid) {
-                if (postData.uploaderUid === currentUid) return true;
+                return postData.uploaderUid === currentUid;
             }
 
-            // Cek kecocokan Email pengunggah
-            if (postData.uploaderEmail && currentEmail) {
-                if (postData.uploaderEmail.toLowerCase().trim() === currentEmail) return true;
-            }
-
-            // Cek kecocokan Username / nama pengunggah
-            if (postData.uploadedBy) {
-                const author = postData.uploadedBy.toLowerCase().trim();
-                if (currentUsername && author === currentUsername) return true;
-                if (emailPrefix && (author === emailPrefix || author === `admin ${emailPrefix}` || author === `admin_${emailPrefix}`)) return true;
+            if (!postData.uploaderUid && postData.uploaderEmail && currentEmail) {
+                return postData.uploaderEmail.toLowerCase().trim() === currentEmail;
             }
 
             return false;
@@ -943,12 +951,11 @@
             try {
                 const finalPhotoURL = newAvatarBase64 !== null ? newAvatarBase64 : (currentAdminProfile.photoURL || '');
 
-                // 1. Simpan ke Firestore admin_profiles/{uid}
+                // 1. Simpan ke Firestore admin_profiles/{uid} (tanpa menulis field role/isOwner dari sisi klien)
                 await setDoc(doc(db, "admin_profiles", auth.currentUser.uid), {
                     username: newUsername,
                     photoURL: finalPhotoURL,
                     email: auth.currentUser.email || '',
-                    isOwner: isCurrentUserOwner(),
                     updatedAt: Date.now()
                 }, { merge: true });
 
@@ -1545,48 +1552,17 @@
             doLoginBtn.disabled = true;
 
             try {
-                let targetEmail = identifier;
+                let targetEmail = identifier.toLowerCase();
 
-                // Jika pengguna memasukkan username (tidak mengandung '@')
-                if (!identifier.includes('@')) {
-                    const cleanIdentifier = identifier.toLowerCase();
-
-                    // 1. Coba cari email yang cocok di Firestore admin_profiles
-                    try {
-                        const profilesSnap = await getDocs(collection(db, "admin_profiles"));
-                        profilesSnap.forEach(docSnap => {
-                            const data = docSnap.data();
-                            if (data.username && data.username.trim().toLowerCase() === cleanIdentifier) {
-                                targetEmail = data.email;
-                            }
-                            if (!targetEmail && data.email) {
-                                const prefix = data.email.split('@')[0].toLowerCase();
-                                if (prefix === cleanIdentifier) {
-                                    targetEmail = data.email;
-                                }
-                            }
-                        });
-                    } catch (dbErr) {
-                        console.warn("Gagal lookup username dari Firestore:", dbErr);
-                    }
-
-                    // 2. Fallback cepat untuk akun admin utama & owner
-                    if (!targetEmail || !targetEmail.includes('@')) {
-                        if (cleanIdentifier.startsWith('owner')) {
-                            targetEmail = `${cleanIdentifier}@rasyhz.com`;
-                        } else if (cleanIdentifier === 'rasyhz' || cleanIdentifier === 'admin' || cleanIdentifier === 'admin1') {
-                            targetEmail = 'admin1@rasyhz.com';
-                        } else if (cleanIdentifier === 'ucup67' || cleanIdentifier === 'ayi') {
-                            targetEmail = 'ayi@rasyhz.com';
-                        } else {
-                            targetEmail = `${identifier}@rasyhz.com`;
-                        }
-                    }
+                // Jika pengguna memasukkan username (tidak mengandung '@'), langsung gabungkan domain resmi
+                // tanpa membaca koleksi admin_profiles secara publik sebelum login
+                if (!targetEmail.includes('@')) {
+                    targetEmail = `${targetEmail}@rasyhz.com`;
                 }
 
                 await signInWithEmailAndPassword(auth, targetEmail, pass);
                 closeLoginModal();
-                const isOwnerLogin = targetEmail.toLowerCase().startsWith('owner');
+                const isOwnerLogin = isCurrentUserOwner();
                 showToast(isOwnerLogin ? "Login berhasil! Selamat datang Owner 👑." : "Login berhasil! Selamat datang Admin.");
             } catch (err) {
                 let errMsg = err.code || err.message;
@@ -1786,7 +1762,7 @@
                 });
                 renderGallery();
             } catch (error) {
-                galleryGrid.innerHTML = '<p class="section-desc">Gagal memuat galeri: ' + error.message + '</p>';
+                galleryGrid.innerHTML = '<p class="section-desc">Gagal memuat galeri: ' + escapeHtml(error.message) + '</p>';
             }
         }
 
@@ -1831,16 +1807,19 @@
                 const card = document.createElement('div');
                 card.classList.add('card', 'ff-card');
 
+                const safeMatchImageUrl = sanitizeImageUrl(data.imageUrl) || FALLBACK_SCOREBOARD;
+                const safeUploaderAvatar = sanitizeImageUrl(data.uploaderAvatar);
+
                 // Thumbnail Container
                 const thumbWrap = document.createElement('div');
                 thumbWrap.classList.add('card-thumb-wrap');
                 thumbWrap.title = 'Klik untuk perbesar preview';
                 thumbWrap.addEventListener('click', () => {
-                    openLightbox(data.imageUrl, data.title, data.desc, data.category || 'Tournament', data.uploadedBy, data.createdAt, data.uploaderAvatar);
+                    openLightbox(safeMatchImageUrl, data.title, data.desc, data.category || 'Tournament', data.uploadedBy, data.createdAt, safeUploaderAvatar);
                 });
 
                 const img = document.createElement('img');
-                img.src = data.imageUrl || FALLBACK_SCOREBOARD;
+                img.src = safeMatchImageUrl;
                 img.alt = data.title || 'Scoreboard Match';
                 img.loading = 'lazy';
                 img.decoding = 'async';
@@ -1891,9 +1870,9 @@
                 const uploaderBox = document.createElement('div');
                 uploaderBox.classList.add('meta-uploader-box');
 
-                if (data.uploaderAvatar) {
+                if (safeUploaderAvatar) {
                     const uploaderImg = document.createElement('img');
-                    uploaderImg.src = data.uploaderAvatar;
+                    uploaderImg.src = safeUploaderAvatar;
                     uploaderImg.alt = data.uploadedBy || 'Admin';
                     uploaderImg.loading = 'lazy';
                     uploaderImg.decoding = 'async';
@@ -1951,7 +1930,7 @@
                         data.likes = newLikes;
                         likeBtn.classList.add('liked');
                         likeBtn.querySelector('.like-count').textContent = newLikes;
-                        await updateDoc(doc(db, "ff_matches", data.id), { likes: newLikes });
+                        await updateDoc(doc(db, "ff_matches", data.id), { likes: increment(1) });
                         showToast("Terima kasih atas apresiasinya! ❤️");
                     } catch (err) {
                         console.warn("Gagal like match:", err);
@@ -2038,7 +2017,7 @@
             const tagEl = document.getElementById('lightbox-tag');
             const metaEl = document.getElementById('lightbox-meta');
 
-            imgEl.src = url || '';
+            imgEl.src = sanitizeImageUrl(url) || FALLBACK_SCOREBOARD;
             titleEl.textContent = title || '';
             descEl.textContent = desc || '';
             tagEl.textContent = tag || 'Match';
@@ -2050,11 +2029,12 @@
                     dateStr = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
                 }
                 const author = uploader || 'Admin Rasyhz';
-                const avatarHtml = uploaderAvatar
-                    ? `<img src="${uploaderAvatar}" alt="${escapeHtml(author)}" class="uploader-avatar-thumb" width="24" height="24" loading="lazy" decoding="async">`
+                const safeAvatar = sanitizeImageUrl(uploaderAvatar);
+                const avatarHtml = safeAvatar
+                    ? `<img src="${escapeHtml(safeAvatar)}" alt="${escapeHtml(author)}" class="uploader-avatar-thumb" width="24" height="24" loading="lazy" decoding="async">`
                     : `<span class="uploader-avatar-icon">👤</span>`;
 
-                metaEl.innerHTML = `<span class="lightbox-uploader">${avatarHtml} <span>Diunggah oleh: <strong>${escapeHtml(author)}</strong></span></span> <span class="lightbox-meta-divider">•</span> <span>📅 ${dateStr}</span>`;
+                metaEl.innerHTML = `<span class="lightbox-uploader">${avatarHtml} <span>Diunggah oleh: <strong>${escapeHtml(author)}</strong></span></span> <span class="lightbox-meta-divider">•</span> <span>📅 ${escapeHtml(dateStr)}</span>`;
                 metaEl.style.display = 'inline-flex';
             }
 

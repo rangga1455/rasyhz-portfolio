@@ -1,0 +1,114 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ================= HELPER FUNCTIONS =================
+    // Dikunci berdasarkan UID akun Firebase asli sehingga akun baru yang dibuat orang lain
+    // lewat Firebase Auth API tetap ditolak 100% oleh server Firestore.
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return isSignedIn() && request.auth.uid == 'UvcLDXBMf9Q55HRpzhkRY1TKv5A2';
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        isOwner() ||
+        request.auth.uid in [
+          'n2RnFDvlDbTTyPfKViryqU2sRxB3', // farel@rasyhz.com
+          '5Fg0OzcdXXQyGU5oOt6PCxVcuhs1', // ayi@rasyhz.com
+          'bs73EOYTdXchr77IPym1fA8JcRJ2', // admin1@rasyhz.com
+          'ZtAykjKV0DQJHEeqWdtfA61R8Vv1'  // admin1.rasyhz@gmail.com
+        ]
+      );
+    }
+
+    // ================= PROFIL ADMIN =================
+    // Ditutup dari akses publik agar daftar email/username admin tidak bocor
+    match /admin_profiles/{uid} {
+      allow read: if isAdmin() && (request.auth.uid == uid || isOwner());
+      allow create, update: if isAdmin()
+        && request.auth.uid == uid
+        && !('isOwner' in request.resource.data);
+      allow delete: if isOwner();
+    }
+
+    // ================= PENGUMUMAN & PENGATURAN WEB =================
+    match /site_settings/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // ================= KODE PROMO JOKI =================
+    // Pengunjung hanya boleh cek 1 kode spesifik (get), TIDAK boleh list semua kode promo
+    match /joki_promos/{promoCode} {
+      allow get: if true;
+      allow list: if isOwner();
+      allow write: if isOwner();
+    }
+
+    // ================= TESTIMONI JOKI =================
+    match /joki_testimonials/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // ================= MUSIK PLAYLIST CUSTOM =================
+    match /custom_music/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /custom_music_chunks/{chunkId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // ================= GALERI HISTORY FF =================
+    match /ff_matches/{matchId} {
+      allow read: if true;
+
+      // Hanya Admin/Owner yang boleh upload, dan uploaderUid wajib sama dengan UID pengunggah
+      allow create: if isAdmin()
+        && request.resource.data.uploaderUid == request.auth.uid;
+
+      // Owner boleh edit semua; Admin hanya boleh edit post miliknya (tanpa ubah uploaderUid);
+      // Pengunjung publik HANYA boleh menambah field 'likes' sebesar +1 (anti deface)
+      allow update: if isOwner()
+        || (
+          isAdmin()
+          && resource.data.uploaderUid == request.auth.uid
+          && request.resource.data.uploaderUid == resource.data.uploaderUid
+        )
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+          && request.resource.data.likes is int
+          && (
+            (resource.data.likes is int && request.resource.data.likes == resource.data.likes + 1)
+            || (!(resource.data.likes is int) && request.resource.data.likes == 1)
+          )
+        );
+
+      // Hanya Owner atau pengunggah asli (berdasarkan UID) yang boleh menghapus
+      allow delete: if isOwner()
+        || (isAdmin() && resource.data.uploaderUid == request.auth.uid);
+    }
+
+    // ================= VISITOR COUNTER =================
+    match /site_stats/visitors {
+      allow get: if true;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
+        && request.resource.data.count is int
+        && resource.data.count is int
+        && request.resource.data.count == resource.data.count + 1;
+      allow create, delete: if isOwner();
+    }
+
+    // ================= DEFAULT DENY =================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
