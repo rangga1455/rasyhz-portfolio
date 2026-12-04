@@ -2071,17 +2071,7 @@
                 box-shadow: 0 0 8px rgba(255, 255, 255, 0.5) !important;
             }
             .showcase-arrow-btn {
-                width: 24px !important;
-                height: 24px !important;
-                background: rgba(8, 12, 22, 0.72) !important;
-                border: 1px solid rgba(255, 255, 255, 0.16) !important;
-                z-index: 30 !important;
-            }
-            .arrow-prev {
-                left: 4px !important;
-            }
-            .arrow-next {
-                right: 4px !important;
+                display: none !important;
             }
 
             /* Floating Docks on Mobile */
@@ -2093,16 +2083,16 @@
                 max-width: calc(100% - 24px) !important;
             }
 
-            /* Stats Section on Mobile: 3 Kolom Ringkas Sejajar */
+            /* Stats Section on Mobile: 2x2 Simetris & Ringkas (4 Item) */
             .stats-section {
                 margin: 14px auto 18px !important;
                 padding: 0 12px !important;
             }
             .stats-grid {
                 display: grid !important;
-                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
                 padding: 10px 8px !important;
-                gap: 6px !important;
+                gap: 8px !important;
                 border-radius: 14px !important;
             }
             .stat-card {
