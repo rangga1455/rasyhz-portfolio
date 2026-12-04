@@ -6273,3 +6273,25 @@ a:hover .lx-emoji svg {
         padding-bottom: 115px !important;
     }
 }
+
+
+/* ================= BUG FIXES: MOBILE FILTER WRAP & GOLD BUTTON ICON CONTRAST ================= */
+@media (max-width: 768px) {
+    .filter-bar,
+    .ff-filter-bar,
+    .gallery-filters {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        overflow: visible !important;
+    }
+    .filter-btn {
+        font-size: 0.76rem !important;
+        padding: 6px 11px !important;
+    }
+}
+
+.btn-owner-gold .lx-emoji svg {
+    filter: brightness(0.12) !important;
+}
