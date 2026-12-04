@@ -1100,21 +1100,37 @@
         replaceEmojisInTree(document.body);
 
         let isMutating = false;
-        const observer = new MutationObserver((mutations) => {
-            if (isMutating) return;
+        let scheduled = false;
+        const pendingNodes = new Set();
+
+        const flushPending = () => {
+            scheduled = false;
+            if (isMutating || pendingNodes.size === 0) return;
             isMutating = true;
             try {
-                for (const m of mutations) {
-                    if (m.type === 'characterData' && m.target) {
-                        replaceEmojisInTree(m.target);
-                    } else if (m.type === 'childList') {
-                        for (const added of m.addedNodes) {
-                            replaceEmojisInTree(added);
-                        }
-                    }
-                }
+                pendingNodes.forEach(node => {
+                    if (node && node.isConnected) replaceEmojisInTree(node);
+                });
+                pendingNodes.clear();
             } finally {
                 isMutating = false;
+            }
+        };
+
+        const observer = new MutationObserver((mutations) => {
+            if (isMutating) return;
+            for (const m of mutations) {
+                if (m.type === 'characterData' && m.target) {
+                    pendingNodes.add(m.target);
+                } else if (m.type === 'childList') {
+                    for (const added of m.addedNodes) {
+                        pendingNodes.add(added);
+                    }
+                }
+            }
+            if (!scheduled && pendingNodes.size > 0) {
+                scheduled = true;
+                requestAnimationFrame(flushPending);
             }
         });
 

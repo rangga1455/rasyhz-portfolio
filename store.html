@@ -897,16 +897,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyCT2JQgsl7APNAqRGz_J5kxlZ73UBJBmts",
-            authDomain: "ff-ft-1c86d.firebaseapp.com",
-            projectId: "ff-ft-1c86d",
-            storageBucket: "ff-ft-1c86d.firebasestorage.app",
-            messagingSenderId: "79295926648",
-            appId: "1:79295926648:web:10e02eb1efa666a15bb88d",
-            measurementId: "G-QL8NDHBEN9"
-        };
+        import { firebaseConfig, OWNER_UIDS, ADMIN_UIDS } from "./firebase-shared.js";
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -914,15 +905,6 @@
 
         const DEFAULT_WA = '6285397460252';
         const FALLBACK_PRODUCT_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'><rect width='640' height='400' fill='%2312131c'/><text x='50%25' y='46%25' font-family='sans-serif' font-size='54' text-anchor='middle' dominant-baseline='middle' fill='%2300adb5'>🛍️</text><text x='50%25' y='66%25' font-family='sans-serif' font-size='18' text-anchor='middle' fill='%23888a9e'>LXVOID STORE</text></svg>";
-
-        // Daftar UID Owner & Admin resmi (sinkron dengan firestore.rules)
-        const OWNER_UIDS = new Set(['ZWeQZa473DOOaO0zcE5fzCPmYjD2']);
-        const ADMIN_UIDS = new Set([
-            'n2RnFDvlDbTTyPfKViryqU2sRxB3',
-            '5Fg0OzcdXXQyGU5oOt6PCxVcuhs1',
-            'bs73EOYTdXchr77IPym1fA8JcRJ2',
-            'ZtAykjKV0DQJHEeqWdtfA61R8Vv1'
-        ]);
 
         let currentUser = null;
         let currentRole = 'guest'; // 'guest' | 'unauthorized' | 'seller' | 'admin' | 'owner'
@@ -1037,7 +1019,16 @@
                         canvas.width = w;
                         canvas.height = h;
                         canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                        resolve(canvas.toDataURL('image/jpeg', quality));
+                        let dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        // Pastikan aman di bawah batas 1 MB dokumen Firestore
+                        if (dataUrl.length > 700000) {
+                            dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+                        }
+                        if (dataUrl.length > 850000) {
+                            reject(new Error('Ukuran foto terlalu besar setelah kompresi. Gunakan foto yang lebih ringan.'));
+                            return;
+                        }
+                        resolve(dataUrl);
                     };
                     img.onerror = () => reject(new Error('File gambar tidak valid'));
                     img.src = e.target.result;

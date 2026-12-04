@@ -691,16 +691,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, getDoc, setDoc, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyCT2JQgsl7APNAqRGz_J5kxlZ73UBJBmts",
-            authDomain: "ff-ft-1c86d.firebaseapp.com",
-            projectId: "ff-ft-1c86d",
-            storageBucket: "ff-ft-1c86d.firebasestorage.app",
-            messagingSenderId: "79295926648",
-            appId: "1:79295926648:web:10e02eb1efa666a15bb88d",
-            measurementId: "G-QL8NDHBEN9"
-        };
+        import { firebaseConfig, OWNER_EMAILS, OWNER_UIDS } from "./firebase-shared.js";
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -820,10 +811,6 @@
             }
             return sanitizeHttpUrl(url);
         }
-
-        // Daftar email & UID Owner yang diizinkan (jangan pakai startsWith agar tidak bisa dibypass akun baru)
-        const OWNER_EMAILS = new Set(['owner.rasyhz@rasyhz.com']);
-        const OWNER_UIDS = new Set(['ZWeQZa473DOOaO0zcE5fzCPmYjD2']);
 
         function isOwnerEmail(email, uid = '') {
             if (uid && OWNER_UIDS.has(uid)) return true;

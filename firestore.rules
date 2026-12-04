@@ -121,18 +121,28 @@ service cloud.firestore {
       allow write: if isOwner();
     }
 
+    function isValidStoreProduct(d) {
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.price is number && d.price >= 0
+        && d.description is string && d.description.size() <= 1500
+        && d.status in ['available', 'limited', 'soldout'];
+    }
+
     // ================= PRODUK LXVOID STORE =================
     // Publik boleh melihat katalog; hanya Owner, Admin, & Seller Khusus yang bisa kelola
     match /store_products/{productId} {
       allow read: if true;
       allow create: if isStoreSeller()
-        && request.resource.data.sellerUid == request.auth.uid;
-      allow update: if isOwner()
+        && request.resource.data.sellerUid == request.auth.uid
+        && isValidStoreProduct(request.resource.data);
+      allow update: if isValidStoreProduct(request.resource.data) && (
+        isOwner()
         || (
           isStoreSeller()
           && resource.data.sellerUid == request.auth.uid
           && request.resource.data.sellerUid == resource.data.sellerUid
-        );
+        )
+      );
       allow delete: if isOwner()
         || (isStoreSeller() && resource.data.sellerUid == request.auth.uid);
     }
