@@ -10,7 +10,7 @@ service cloud.firestore {
     }
 
     function isOwner() {
-      return isSignedIn() && request.auth.uid == 'UvcLDXBMf9Q55HRpzhkRY1TKv5A2';
+      return isSignedIn() && request.auth.uid == 'ZWeQZa473DOOaO0zcE5fzCPmYjD2';
     }
 
     function isAdmin() {
