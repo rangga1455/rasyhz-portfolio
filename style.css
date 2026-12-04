@@ -6220,3 +6220,30 @@ button:active,
         font-size: 0.8rem;
     }
 }
+
+
+/* ================= LXVOID CUSTOM SVG EMOJI PACK ================= */
+.lx-emoji {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.18em;
+    margin: 0 0.06em;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.lx-emoji svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.18));
+    transition: transform 0.18s ease;
+}
+
+button:hover .lx-emoji svg,
+a:hover .lx-emoji svg {
+    transform: scale(1.08);
+}

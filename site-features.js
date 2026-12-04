@@ -937,16 +937,200 @@
         updateHeader();
     }
 
+    // ================= 4. LXVOID CUSTOM SVG EMOJI PACK =================
+    // Mengganti seluruh emoji Unicode standar dengan ikon vektor SVG custom bergaya LXVOID
+    const LX_SVG_ICONS = {
+        '👑': '<path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18z" fill="rgba(255,215,0,0.28)" stroke="#ffd700" stroke-width="1.9"/><path d="M4 20h16" stroke="#ffd700" stroke-width="2"/>',
+        '⭐': '<path d="M12 2.8l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.4l6.2-.9L12 2.8z" fill="rgba(255,215,0,0.32)" stroke="#ffd700" stroke-width="1.8"/>',
+        '🛡': '<path d="M12 2.5L4.5 5.8v5.7c0 4.9 3.2 9.1 7.5 10.5 4.3-1.4 7.5-5.6 7.5-10.5V5.8L12 2.5z" fill="rgba(0,229,255,0.2)" stroke="#00e5ff" stroke-width="1.8"/><path d="M12 7v9M8.5 11.5h7" stroke="#00e5ff" stroke-width="1.6"/>',
+        '⚔': '<path d="M5 19l6-6M19 5l-8 8M14 5h5v5M5 5l14 14M10 5H5v5M19 19l-4-4" stroke="#e2e8f0" stroke-width="1.8"/><path d="M6 18l-2 2M18 18l2 2" stroke="#00e5ff" stroke-width="2"/>',
+        '📋': '<rect x="5" y="4" width="14" height="17" rx="2.5" fill="rgba(0,229,255,0.14)" stroke="#00e5ff" stroke-width="1.8"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h5" stroke="#00e5ff" stroke-width="1.7"/>',
+        '🎁': '<rect x="3.5" y="9" width="17" height="11.5" rx="2" fill="rgba(244,114,182,0.2)" stroke="#f472b6" stroke-width="1.8"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3-5-3.2-5-1s3.5 1 5 1zm0 0c1.5-3 5-3.2 5-1s-3.5 1-5 1z" stroke="#ffd700" stroke-width="1.8"/>',
+        '⚡': '<path d="M13.5 2L5 13h6l-1.5 9L19 11h-6l.5-9z" fill="rgba(255,215,0,0.32)" stroke="#ffd700" stroke-width="1.8"/>',
+        '✨': '<path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z" fill="rgba(0,229,255,0.3)" stroke="#00e5ff" stroke-width="1.6"/><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" fill="#ffd700"/>',
+        '💾': '<path d="M4 4.5A1.5 1.5 0 015.5 3h10.8L20 6.7V19.5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 19.5v-15z" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="1.8"/><rect x="7" y="13" width="10" height="8" rx="1" fill="rgba(0,229,255,0.25)" stroke="#00e5ff" stroke-width="1.5"/><path d="M8 3v5h7V3" stroke="#ffd700" stroke-width="1.6"/>',
+        '🌿': '<path d="M5 19c2-7 7-12 15-14-1 8-6 13-13 14.5" fill="rgba(52,211,153,0.26)" stroke="#34d399" stroke-width="1.8"/><path d="M4 20c4-4 8-8 13-11" stroke="#34d399" stroke-width="1.6"/>',
+        '💡': '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0012 3z" fill="rgba(255,215,0,0.24)" stroke="#ffd700" stroke-width="1.8"/>',
+        '💰': '<circle cx="12" cy="13.5" r="7.5" fill="rgba(255,215,0,0.22)" stroke="#ffd700" stroke-width="1.8"/><path d="M9 4h6l-1.5 2.5h-3L9 4zM12 9.5v8M14 11.2c0-.9-.9-1.5-2-1.5s-2 .6-2 1.5c0 2 4 1.3 4 3.3 0 .9-.9 1.5-2 1.5s-2-.6-2-1.5" stroke="#ffd700" stroke-width="1.6"/>',
+        '🎵': '<path d="M9 18V6l11-2v12" stroke="#00e5ff" stroke-width="1.9" fill="none"/><circle cx="6.5" cy="18" r="2.5" fill="rgba(0,229,255,0.35)" stroke="#00e5ff" stroke-width="1.8"/><circle cx="17.5" cy="16" r="2.5" fill="rgba(167,139,250,0.35)" stroke="#a78bfa" stroke-width="1.8"/>',
+        '🔥': '<path d="M12.5 2.5c.8 3.2-2.2 5.2-2.2 7.5 0 1.4 1.1 2.4 2.4 2.4 1.6 0 2.6-1.4 2.3-3.4 2.7 1.7 4 4.3 4 6.8a7 7 0 11-14 0c0-3.8 2.4-7.1 5.5-9.8.6 1.5 1.3 2.1 2 2.1 0-2 0-3.8 0-5.6z" fill="rgba(255,107,74,0.32)" stroke="#ff6b4a" stroke-width="1.8"/>',
+        '👤': '<circle cx="12" cy="8" r="4" fill="rgba(0,229,255,0.24)" stroke="#00e5ff" stroke-width="1.8"/><path d="M4.5 20a7.5 7.5 0 0115 0" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="1.8"/>',
+        '🗺': '<path d="M3 6l6-2.5L15 6l6-2.5v14.5L15 20.5 9 18l-6 2.5V6z" fill="rgba(0,229,255,0.14)" stroke="#00e5ff" stroke-width="1.8"/><path d="M9 3.5V18M15 6v14.5" stroke="#ffd700" stroke-width="1.6"/>',
+        '🏆': '<path d="M7 4h10v5a5 5 0 01-10 0V4z" fill="rgba(255,215,0,0.28)" stroke="#ffd700" stroke-width="1.8"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v5M8 20h8" stroke="#ffd700" stroke-width="1.8"/>',
+        '📍': '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 1113 0c0 4.8-6.5 11-6.5 11z" fill="rgba(255,107,107,0.28)" stroke="#ff6b6b" stroke-width="1.8"/><circle cx="12" cy="10" r="2.2" fill="#ffd700"/>',
+        '💬': '<path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v8a2.5 2.5 0 01-2.5 2.5H9l-4.5 4v-4H6.5A2.5 2.5 0 014 13.5v-8z" fill="rgba(0,229,255,0.18)" stroke="#00e5ff" stroke-width="1.8"/><path d="M8.5 8.5h7M8.5 11.8h4.5" stroke="#00e5ff" stroke-width="1.6"/>',
+        '❄': '<path d="M12 2v20M4 7l16 10M20 7L4 17M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5" stroke="#7dd3fc" stroke-width="1.8"/>',
+        '💎': '<path d="M6 4h12l3.5 5.5L12 20.5 2.5 9.5 6 4z" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.8"/><path d="M2.5 9.5h19M9 4l-1.5 5.5L12 20.5l4.5-11L15 4" stroke="#7dd3fc" stroke-width="1.4"/>',
+        '🎯': '<circle cx="12" cy="12" r="9" fill="rgba(255,107,107,0.16)" stroke="#ff6b6b" stroke-width="1.8"/><circle cx="12" cy="12" r="5" stroke="#ffffff" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="#ff6b6b"/>',
+        '👁': '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.8" fill="#00e5ff"/>',
+        '🔗': '<path d="M10 14a4 4 0 010-5.6l2.4-2.4a4 4 0 115.6 5.6l-1.2 1.2" stroke="#00e5ff" stroke-width="1.9" fill="none"/><path d="M14 10a4 4 0 010 5.6L11.6 18a4 4 0 11-5.6-5.6l1.2-1.2" stroke="#a78bfa" stroke-width="1.9" fill="none"/>',
+        '⛔': '<circle cx="12" cy="12" r="9" fill="rgba(239,68,68,0.25)" stroke="#f87171" stroke-width="1.8"/><path d="M7.5 12h9" stroke="#ffffff" stroke-width="2.2"/>',
+        '✏': '<path d="M15.5 4.5l4 4L8 20H4v-4L15.5 4.5z" fill="rgba(255,215,0,0.22)" stroke="#ffd700" stroke-width="1.8"/><path d="M13 7l4 4" stroke="#ffd700" stroke-width="1.6"/>',
+        '🌙': '<path d="M19.5 14.5A7.5 7.5 0 019.5 4.5a7.5 7.5 0 1010 10z" fill="rgba(167,139,250,0.3)" stroke="#a78bfa" stroke-width="1.8"/>',
+        '💧': '<path d="M12 2.8C12 2.8 5.5 10 5.5 14.5a6.5 6.5 0 0013 0C18.5 10 12 2.8 12 2.8z" fill="rgba(56,189,248,0.3)" stroke="#38bdf8" stroke-width="1.8"/>',
+        '🪨': '<path d="M5 18l-1-6 4-6h7l5 5-1 7-6 2H5z" fill="rgba(245,158,11,0.26)" stroke="#f59e0b" stroke-width="1.8"/><path d="M9 6l2 5-3 7" stroke="#fbbf24" stroke-width="1.4"/>',
+        '🍃': '<path d="M20 4C11 4 5 9 4 19c7 0 13-3 15-10.5.4-1.5.7-3 1-4.5z" fill="rgba(45,212,191,0.28)" stroke="#2dd4bf" stroke-width="1.8"/><path d="M4 19c3.5-3.5 7.5-6.5 12-8.5" stroke="#2dd4bf" stroke-width="1.6"/>',
+        '🎟': '<path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 100 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 100-4V8z" fill="rgba(255,215,0,0.22)" stroke="#ffd700" stroke-width="1.8"/><path d="M10 6v12" stroke="#ffd700" stroke-dasharray="2.5 2.5" stroke-width="1.6"/>',
+        '✂': '<circle cx="6.5" cy="7" r="2.5" stroke="#00e5ff" stroke-width="1.8" fill="none"/><circle cx="6.5" cy="17" r="2.5" stroke="#00e5ff" stroke-width="1.8" fill="none"/><path d="M8.5 8.5L20 17M8.5 15.5L20 7" stroke="#e2e8f0" stroke-width="1.8"/>',
+        '📁': '<path d="M3 6.5A2 2 0 015 4.5h4.5l2 2H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2v-11z" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.8"/>',
+        '📱': '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="1.8"/><path d="M10.5 18h3" stroke="#00e5ff" stroke-width="1.8"/>',
+        '🛍': '<path d="M5 8h14l-1.2 12H6.2L5 8z" fill="rgba(0,229,255,0.2)" stroke="#00e5ff" stroke-width="1.8"/><path d="M8.5 8V6a3.5 3.5 0 017 0v2" stroke="#ffd700" stroke-width="1.8" fill="none"/>',
+        '➕': '<path d="M12 5v14M5 12h14" stroke="#34d399" stroke-width="2.4"/>',
+        '📅': '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="rgba(0,229,255,0.14)" stroke="#00e5ff" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#00e5ff" stroke-width="1.8"/>',
+        '🔢': '<rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="rgba(167,139,250,0.18)" stroke="#a78bfa" stroke-width="1.8"/><path d="M8 9h2v6M14 9h2v3h-2v3h2" stroke="#e2e8f0" stroke-width="1.6"/>',
+        '📢': '<path d="M4 10v4h3.5l7.5 4.5V5.5L7.5 10H4z" fill="rgba(255,215,0,0.24)" stroke="#ffd700" stroke-width="1.8"/><path d="M18 9a4 4 0 010 6M7 14l1.5 5" stroke="#00e5ff" stroke-width="1.8"/>',
+        '🔒': '<rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="1.8"/><path d="M8 10.5V7.5a4 4 0 018 0v3" stroke="#fbbf24" stroke-width="1.8" fill="none"/>',
+        '🔐': '<rect x="4" y="10.5" width="13" height="10" rx="2.5" fill="rgba(255,215,0,0.22)" stroke="#ffd700" stroke-width="1.8"/><path d="M7 10.5V7.5a3.5 3.5 0 017 0v3" stroke="#ffd700" stroke-width="1.8" fill="none"/><circle cx="18.5" cy="14" r="2" fill="rgba(0,229,255,0.3)" stroke="#00e5ff" stroke-width="1.6"/>',
+        '🔍': '<circle cx="10.5" cy="10.5" r="6.5" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="1.9"/><path d="M15.5 15.5L20.5 20.5" stroke="#00e5ff" stroke-width="2.2"/>',
+        '🗑': '<path d="M4.5 6.5h15M9 6.5V4h6v2.5M6.5 6.5l1 13.5h9l1-13.5" fill="rgba(248,113,113,0.18)" stroke="#f87171" stroke-width="1.8"/><path d="M10 10.5v6M14 10.5v6" stroke="#f87171" stroke-width="1.6"/>',
+        '✉': '<rect x="3" y="5.5" width="18" height="13" rx="2.2" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" stroke="#00e5ff" stroke-width="1.8" fill="none"/>',
+        '🎭': '<path d="M4 5h8v6a4 4 0 01-8 0V5z" fill="rgba(167,139,250,0.24)" stroke="#a78bfa" stroke-width="1.7"/><path d="M12 9h8v6a4 4 0 01-8 0V9z" fill="rgba(244,114,182,0.24)" stroke="#f472b6" stroke-width="1.7"/>',
+        '📦': '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="1.8"/><path d="M4 7.5L12 12l8-4.5M12 12v9" stroke="#fbbf24" stroke-width="1.6"/>',
+        '✍': '<path d="M15.5 4.5l4 4L9 19l-5 1.5L5.5 15 15.5 4.5z" fill="rgba(255,215,0,0.22)" stroke="#ffd700" stroke-width="1.8"/><path d="M4 21h16" stroke="#00e5ff" stroke-width="1.6"/>',
+        '🏷': '<path d="M4 11.5V4h7.5l8.5 8.5-7.5 7.5L4 11.5z" fill="rgba(0,229,255,0.2)" stroke="#00e5ff" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.4" fill="#ffd700"/>',
+        '❤': '<path d="M12 20.5s-7.5-4.8-9-9.5A5 5 0 0112 6.8 5 5 0 0121 11c-1.5 4.7-9 9.5-9 9.5z" fill="rgba(251,113,133,0.4)" stroke="#fb7185" stroke-width="1.8"/>',
+        '✅': '<circle cx="12" cy="12" r="9" fill="rgba(52,211,153,0.24)" stroke="#34d399" stroke-width="1.8"/><path d="M8 12.2l2.8 2.8 5.4-5.6" stroke="#34d399" stroke-width="2.1" fill="none"/>',
+        '🛒': '<path d="M3 4h2.5l2.2 10.5h10.8L21 7H6.5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.8"/><circle cx="9.5" cy="19" r="1.6" fill="#34d399"/><circle cx="17.5" cy="19" r="1.6" fill="#34d399"/>',
+        '📸': '<rect x="3" y="7" width="18" height="12.5" rx="2.5" fill="rgba(0,229,255,0.18)" stroke="#00e5ff" stroke-width="1.8"/><circle cx="12" cy="13.2" r="3.4" stroke="#ffd700" stroke-width="1.8" fill="none"/><path d="M8 7l1.5-2.5h5L16 7" stroke="#00e5ff" stroke-width="1.7"/>',
+        '⚠': '<path d="M12 3.2L2.5 19.5h19L12 3.2z" fill="rgba(251,191,36,0.26)" stroke="#fbbf24" stroke-width="1.8"/><path d="M12 9.5v4.5M12 16.8v.6" stroke="#fbbf24" stroke-width="2"/>',
+        '📝': '<rect x="4" y="3.5" width="14" height="17" rx="2.2" fill="rgba(0,229,255,0.14)" stroke="#00e5ff" stroke-width="1.8"/><path d="M7.5 8.5h7M7.5 12h7M7.5 15.5h4.5" stroke="#00e5ff" stroke-width="1.6"/>',
+        '📌': '<path d="M15 4l5 5-2 2-2.5-.5-3.5 3.5.5 2.5-2 2-3.5-3.5-3.5 3.5-1-1 3.5-3.5L2.5 10.5l2-2 2.5.5 3.5-3.5L10 3l5 1z" fill="rgba(255,107,107,0.26)" stroke="#ff6b6b" stroke-width="1.6"/>',
+        '🔮': '<circle cx="12" cy="11" r="7" fill="rgba(167,139,250,0.32)" stroke="#a78bfa" stroke-width="1.8"/><path d="M7 20h10M9 17.5h6" stroke="#ffd700" stroke-width="1.8"/>',
+        '⚙': '<circle cx="12" cy="12" r="3.2" fill="rgba(0,229,255,0.24)" stroke="#00e5ff" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="#94a3b8" stroke-width="2"/>',
+        '📷': '<rect x="3" y="7" width="18" height="12.5" rx="2.5" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="1.8"/><circle cx="12" cy="13.2" r="3.2" stroke="#00e5ff" stroke-width="1.7" fill="none"/><path d="M8.5 7l1.2-2.2h4.6L15.5 7" stroke="#00e5ff" stroke-width="1.6"/>',
+        '🚪': '<rect x="5" y="3" width="14" height="18" rx="1.5" fill="rgba(248,113,113,0.18)" stroke="#f87171" stroke-width="1.8"/><circle cx="15.5" cy="12" r="1.2" fill="#ffd700"/>',
+        '➖': '<path d="M5 12h14" stroke="#f87171" stroke-width="2.4"/>',
+        '🔄': '<path d="M19.5 10A7.5 7.5 0 006 6.8L4 9M4.5 14A7.5 7.5 0 0018 17.2l2-2.2" stroke="#00e5ff" stroke-width="1.9" fill="none"/><path d="M4 5v4h4M20 19v-4h-4" stroke="#00e5ff" stroke-width="1.8" fill="none"/>',
+        '↩': '<path d="M9 7L4 12l5 5M4 12h11a5 5 0 010 10h-2" stroke="#00e5ff" stroke-width="1.9" fill="none"/>',
+        '🙈': '<path d="M3 3l18 18M10.5 6.2A9.5 9.5 0 0121.5 12s-1.5 2.8-4.2 4.6M6.5 8.5C4.2 10 2.5 12 2.5 12s3.5 6.5 9.5 6.5c1.4 0 2.7-.3 3.8-.9" stroke="#fbbf24" stroke-width="1.8" fill="none"/>',
+        '🏠': '<path d="M3.5 11.5L12 4l8.5 7.5V20h-6v-5.5h-5V20h-6v-8.5z" fill="rgba(0,229,255,0.18)" stroke="#00e5ff" stroke-width="1.8"/>',
+        '🔴': '<circle cx="12" cy="12" r="6.5" fill="#ff4d4d" stroke="rgba(255,77,77,0.45)" stroke-width="3"/>',
+        '🎮': '<path d="M6.5 8h11a4 4 0 013.8 5.2l-1 3.3a2.5 2.5 0 01-4.3.9L14 15h-4l-2 2.4a2.5 2.5 0 01-4.3-.9l-1-3.3A4 4 0 016.5 8z" fill="rgba(167,139,250,0.22)" stroke="#a78bfa" stroke-width="1.8"/><path d="M7.5 11.5h3M9 10v3" stroke="#00e5ff" stroke-width="1.6"/><circle cx="15.5" cy="11" r="1" fill="#ffd700"/><circle cx="17.5" cy="12.5" r="1" fill="#34d399"/>'
+    };
+
+    const LX_EMOJI_KEYS = Object.keys(LX_SVG_ICONS).sort((a, b) => b.length - a.length);
+    const LX_EMOJI_REGEX = new RegExp(
+        '(' + LX_EMOJI_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\uFE0F?',
+        'gu'
+    );
+    const LX_SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'OPTION', 'TITLE', 'NOSCRIPT', 'CODE', 'PRE', 'SVG']);
+
+    function createCustomEmojiEl(baseKey, rawEmoji) {
+        const inner = LX_SVG_ICONS[baseKey];
+        if (!inner) return null;
+        const span = document.createElement('span');
+        span.className = 'lx-emoji';
+        span.setAttribute('aria-hidden', 'true');
+        span.setAttribute('data-emoji', rawEmoji);
+        span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" focusable="false">${inner}</svg>`;
+        return span;
+    }
+
+    function replaceEmojisInTextNode(textNode) {
+        const val = textNode.nodeValue;
+        if (!val) return;
+        LX_EMOJI_REGEX.lastIndex = 0;
+        if (!LX_EMOJI_REGEX.test(val)) return;
+
+        LX_EMOJI_REGEX.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let lastIndex = 0;
+        let match;
+
+        while ((match = LX_EMOJI_REGEX.exec(val)) !== null) {
+            if (match.index > lastIndex) {
+                frag.appendChild(document.createTextNode(val.slice(lastIndex, match.index)));
+            }
+            const baseKey = match[1];
+            const el = createCustomEmojiEl(baseKey, match[0]);
+            if (el) frag.appendChild(el);
+            else frag.appendChild(document.createTextNode(match[0]));
+            lastIndex = LX_EMOJI_REGEX.lastIndex;
+        }
+
+        if (lastIndex < val.length) {
+            frag.appendChild(document.createTextNode(val.slice(lastIndex)));
+        }
+
+        if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(frag, textNode);
+        }
+    }
+
+    function replaceEmojisInTree(root) {
+        if (!root) return;
+        if (root.nodeType === Node.TEXT_NODE) {
+            const p = root.parentElement;
+            if (p && !LX_SKIP_TAGS.has(p.tagName) && !p.closest('.lx-emoji')) {
+                replaceEmojisInTextNode(root);
+            }
+            return;
+        }
+        if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+        if (root.nodeType === Node.ELEMENT_NODE && (LX_SKIP_TAGS.has(root.tagName) || root.classList.contains('lx-emoji'))) {
+            return;
+        }
+
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+                const p = node.parentElement;
+                if (!p) return NodeFilter.FILTER_REJECT;
+                if (LX_SKIP_TAGS.has(p.tagName) || p.closest('.lx-emoji')) return NodeFilter.FILTER_REJECT;
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        });
+
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) {
+            nodes.push(n);
+        }
+        for (const textNode of nodes) {
+            replaceEmojisInTextNode(textNode);
+        }
+    }
+
+    function initCustomEmojis() {
+        replaceEmojisInTree(document.body);
+
+        let isMutating = false;
+        const observer = new MutationObserver((mutations) => {
+            if (isMutating) return;
+            isMutating = true;
+            try {
+                for (const m of mutations) {
+                    if (m.type === 'characterData' && m.target) {
+                        replaceEmojisInTree(m.target);
+                    } else if (m.type === 'childList') {
+                        for (const added of m.addedNodes) {
+                            replaceEmojisInTree(added);
+                        }
+                    }
+                }
+            } finally {
+                isMutating = false;
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+    }
+
     // ================= INITIALIZATION =================
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             initAnnouncement();
             initMusicPlayer();
             initHeaderScroll();
+            initCustomEmojis();
         });
     } else {
         initAnnouncement();
         initMusicPlayer();
         initHeaderScroll();
+        initCustomEmojis();
     }
 })();
