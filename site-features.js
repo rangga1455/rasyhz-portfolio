@@ -463,9 +463,9 @@
 
         sessionStorage.removeItem('lxvoid_lofi_navigating');
 
-        // Create HTML5 Audio instance
+        // Create HTML5 Audio instance (preload 'none' agar tidak boros bandwidth sebelum user klik Play)
         audio = new Audio();
-        audio.preload = 'auto';
+        audio.preload = 'none';
         audio.volume = 0.65;
 
         // Sync playback time to sessionStorage
@@ -484,22 +484,20 @@
             nextTrack(true);
         });
 
-        // Initialize YouTube Engine in background
-        initYouTubeEngine();
-
         // Create UI
         createMusicPlayerUI();
 
-        // Restore playback position if navigating from another page
+        // Restore playback position ONLY if user was actively playing music on previous page
         const savedPlaying = sessionStorage.getItem('lxvoid_lofi_playing') === '1' || sessionStorage.getItem('lxvoid_lofi_playing_intent') === '1';
         const savedTime = parseFloat(sessionStorage.getItem('lxvoid_lofi_time') || '0');
         const navTime = parseInt(sessionStorage.getItem('lxvoid_lofi_nav_time') || '0', 10);
         const elapsed = navTime ? Math.max(0, (Date.now() - navTime) / 1000) : 0;
 
-        await loadTrack(currentTrackIndex, savedPlaying ? (savedTime + Math.min(elapsed, 1.2)) : 0);
-
         if (savedPlaying) {
+            await loadTrack(currentTrackIndex, savedTime + Math.min(elapsed, 1.2));
             attemptPlay();
+        } else {
+            updatePlayerUI(false);
         }
 
         setupLinkPersistence();
@@ -603,6 +601,7 @@
         updatePlayerUI(isPlaying);
 
         if (track.type === 'youtube') {
+            initYouTubeEngine();
             // Stop HTML5 audio
             if (audio) {
                 audio.pause();
@@ -678,13 +677,14 @@
         attemptPlay();
     }
 
-    function attemptPlay() {
+    async function attemptPlay() {
         const track = activePlaylist[currentTrackIndex];
         if (!track) return;
 
         sessionStorage.setItem('lxvoid_lofi_playing_intent', '1');
 
         if (track.type === 'youtube') {
+            initYouTubeEngine();
             if (ytPlayer && ytReady && ytPlayer.playVideo) {
                 try {
                     ytPlayer.unMute();
@@ -716,6 +716,10 @@
             }
         } else {
             if (!audio) return;
+            if (!audio.src) {
+                const savedTime = parseFloat(sessionStorage.getItem('lxvoid_lofi_time') || '0');
+                await loadTrack(currentTrackIndex, savedTime);
+            }
             const playPromise = audio.play();
             if (playPromise !== undefined) {
                 playPromise.then(() => {
